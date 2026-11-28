@@ -2,7 +2,7 @@
   "id": "taming_dilo",
   "section": "taming",
   "order": 5,
-  "since": "0.3.0",
+  "since": "0.4.0",
   "title": {
     "es": "Domesticar un dilophosaurus",
     "en": "Taming a dilophosaurus"
@@ -12,21 +12,24 @@
       "es": "Pescado crudo"
     },
     {
-      "es": "1 cada 2,5 min"
+      "es": "Agachado + gorguera"
     },
     {
-      "es": "5 pescados (nivel 1)"
+      "es": "10 s entre ofrecimientos"
+    },
+    {
+      "es": "4 pescados (nivel 1)"
     }
   ],
   "text": [
     {
-      "es": "Método: CONFIANZA Y TIEMPO. Dale pescado crudo (bacalao, salmón o pez tropical) con clic derecho."
+      "es": "Método: EXHIBICIÓN DE GORGUERA. Acércate agachado (Shift) y ofrece pescado crudo (bacalao, salmón o pez tropical) con clic derecho. Debes seguir agachado en cada ofrecimiento."
     },
     {
-      "es": "Solo acepta un pescado cada 2 minutos y medio; si lo intentas antes, te dirá cuánto falta. Necesita 5 pescados a nivel 1 (unos 12 minutos)."
+      "es": "Cada ofrecimiento aceptado hace que despliegue la gorguera y emita su sonido característico. Espera 10 segundos entre pescados; a nivel 1 necesita 4 ofrecimientos. Las criaturas de nivel alto y los alfas pueden necesitar más."
     },
     {
-      "es": "Sus escupitajos ciegan y ralentizan: no lo provoques o perderás su confianza."
+      "es": "Si te acercas de pie, se pone en guardia y pierdes un poco de confianza. Sus escupitajos ciegan y ralentizan: no lo provoques."
     }
   ],
   "preview": {

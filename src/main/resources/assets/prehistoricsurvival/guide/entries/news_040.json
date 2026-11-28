@@ -1,0 +1,38 @@
+{
+  "id": "news_040",
+  "section": "news",
+  "order": 2,
+  "since": "0.4.0",
+  "title": {
+    "es": "Novedades 0.4.0",
+    "en": "What's new in 0.4.0"
+  },
+  "facts": [
+    {
+      "es": "Aliados domesticados"
+    },
+    {
+      "es": "Domesticación con gorguera"
+    },
+    {
+      "es": "Sexo y etapa en el nombre"
+    },
+    {
+      "es": "Cadáveres visibles"
+    }
+  ],
+  "text": [
+    {
+      "es": "MEJORA: los dinosaurios domesticados ya no se consideran enemigos entre sí y no deben atacarse por accidente."
+    },
+    {
+      "es": "MEJORA: el Dilophosaurus acepta pescado mientras te acercas agachado; cada ofrecimiento provoca una exhibición de su gorguera."
+    },
+    {
+      "es": "MEJORA: el nombre de cada dinosaurio muestra el símbolo de macho o hembra y su etapa: cría, juvenil o adulto."
+    },
+    {
+      "es": "MEJORA: cuando un carnívoro del mod abate una criatura, aparece el cuerpo de esa misma criatura mientras el depredador come."
+    }
+  ]
+}

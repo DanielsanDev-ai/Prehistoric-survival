@@ -2,7 +2,7 @@
   "id": "taming",
   "section": "taming",
   "order": 1,
-  "since": "0.3.0",
+  "since": "0.4.0",
   "title": {
     "es": "Domesticar: lo básico",
     "en": "Taming basics"
@@ -15,7 +15,7 @@
       "es": "Raptor: sigilo"
     },
     {
-      "es": "Dilo: confianza"
+      "es": "Dilo: gorguera + pescado"
     },
     {
       "es": "T. rex: sedación"

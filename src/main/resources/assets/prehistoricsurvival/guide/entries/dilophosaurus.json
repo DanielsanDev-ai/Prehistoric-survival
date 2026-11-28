@@ -2,7 +2,7 @@
   "id": "dilophosaurus",
   "section": "creatures",
   "order": 4,
-  "since": "0.3.0",
+  "since": "0.4.0",
   "title": {
     "es": "Dilophosaurus",
     "en": "Dilophosaurus"
@@ -18,7 +18,7 @@
       "es": "Vida: 40, daño: 6"
     },
     {
-      "es": "Tame: pescado+tiempo"
+      "es": "Tame: gorguera + pescado"
     },
     {
       "es": "Drop: glándula"
@@ -38,7 +38,7 @@
       "es": "Dónde encontrarlo: junglas, pantanos, manglares y bosques, en grupos de 1 o 2."
     },
     {
-      "es": "Cómo domesticarlo: CONFIANZA Y TIEMPO. Dale pescado crudo (bacalao, salmón o pez tropical) una vez cada 2 minutos y medio, sin atacarlo. Necesita 5 pescados (más con el nivel)."
+      "es": "Cómo domesticarlo: EXHIBICIÓN DE GORGUERA. Acércate agachado y ofrece pescado crudo (bacalao, salmón o pez tropical). Cada ofrecimiento correcto hace que despliegue la gorguera y responda con su cascabeleo. Espera 10 segundos entre ofrecimientos. A nivel 1 necesita 4 pescados; el nivel y la condición alfa pueden aumentar la cantidad."
     },
     {
       "es": "Pone sus huevos en nidos de barro. Suelta carne y glándulas de veneno."

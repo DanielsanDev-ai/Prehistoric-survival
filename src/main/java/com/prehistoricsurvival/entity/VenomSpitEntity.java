@@ -70,7 +70,7 @@ public class VenomSpitEntity extends ThrowableItemProjectile {
         Entity target = result.getEntity();
         Entity owner = getOwner();
         if (!(target instanceof LivingEntity living) || target == owner) return;
-        if (owner != null && target.getType() == owner.getType()) return;   // no daña a los de su especie
+        if (owner != null && (target.getType() == owner.getType() || owner.isAlliedTo(target))) return;
 
         living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, potent ? 240 : 160, potent ? 2 : 1), owner);
         living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, potent ? 160 : 100, 0), owner);

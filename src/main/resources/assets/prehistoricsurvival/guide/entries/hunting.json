@@ -2,7 +2,7 @@
   "id": "hunting",
   "section": "behavior",
   "order": 2,
-  "since": "0.3.0",
+  "since": "0.4.0",
   "title": {
     "es": "Caza y manadas",
     "en": "Hunting and packs"
@@ -26,7 +26,7 @@
       "es": "Si el depredador baja del 25% de vida, abandona la lucha y huye."
     },
     {
-      "es": "Después de abatir a la presa, va a comérsela con animación de comer y deja huesos y restos."
+      "es": "Después de abatir a la presa, va a comérsela con animación de comer y deja huesos y restos. Tras terminar la animación de muerte, aparece el cuerpo de la misma criatura con su modelo y textura; se retira al terminar de comer o tras un tiempo."
     }
   ]
 }

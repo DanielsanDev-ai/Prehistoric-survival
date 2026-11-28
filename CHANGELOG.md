@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0
+
+Correcciones y mejoras
+- **Alianzas entre dinosaurios domesticados**: los dinosaurios domesticados ya no pueden seleccionarse entre sí como objetivos, no se hacen daño entre ellos y los objetivos de represalia pasan por la misma comprobación de aliados.
+- **Domesticación del Dilophosaurus**: reemplaza la espera de 2,5 minutos por cuatro ofrecimientos de pescado (puede variar con el nivel y si es alfa), realizados agachado y separados por 10 segundos. Cada ofrecimiento correcto activa el sonido y la animación de despliegue de la gorguera.
+- **Nombre identificativo**: añade el símbolo ♂/♀ y la etapa Cría/Juvenil/Adulto directamente al nombre de cada dinosaurio. No añade una pantalla o interfaz nueva.
+- **Cadáveres visibles**: al morir una criatura cazada por un carnívoro del mod, se conserva una copia visual de la entidad original con su modelo, textura y equipamiento. La copia aparece al finalizar la animación de muerte para evitar cuerpos superpuestos. El depredador se alimenta junto al cuerpo; el cadáver se retira al terminar de comer o tras 60 segundos. Se preservan los objetos obtenidos de la presa.
+- **Compatibilidad de datos**: los datos nuevos son opcionales y no alteran los campos anteriores de las criaturas ni los huevos.
+
+Verificación
+- El validador estático pasa: 54 archivos Java, 112 JSON, 62 texturas y 82 sonidos.
+- La compilación Forge y la prueba dentro de Minecraft aún están pendientes; deben confirmarse con GitHub Actions y en el juego.
+
 ## 0.3.0
 Nuevo
 - **Guía del Explorador**: libro-enciclopedia con portada, índice por secciones y 28 entradas (criaturas, vida y

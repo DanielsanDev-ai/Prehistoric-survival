@@ -107,6 +107,7 @@ public abstract class PrehistoricEntity extends TamableAnimal {
     @Nullable private Vec3 carcassPos;
     private int carcassFood;
     private int carcassTicks;
+    @Nullable private UUID carcassEntityUUID;
     private final List<ItemStack> carcassItems = new ArrayList<>();
 
     protected PrehistoricEntity(EntityType<? extends PrehistoricEntity> type, Level level) {
@@ -170,6 +171,41 @@ public abstract class PrehistoricEntity extends TamableAnimal {
     public EntityAction getAction() { return EntityAction.byId(this.entityData.get(DATA_ACTION)); }
     public void setAction(EntityAction action) { this.entityData.set(DATA_ACTION, action.ordinal()); }
     public int getGrowthTicks() { return growthTicks; }
+
+    /** Un dinosaurio domesticado nunca considera a otro dinosaurio domesticado como enemigo. */
+    public boolean isFriendlyTamedDinosaur(@Nullable LivingEntity other) {
+        return other instanceof PrehistoricEntity prehistoric
+                && prehistoric != this && isTame() && prehistoric.isTame();
+    }
+
+    /** Los dinosaurios domesticados se consideran aliados tambien para la logica vanilla de combate. */
+    @Override
+    public boolean isAlliedTo(Entity other) {
+        return super.isAlliedTo(other)
+                || (other instanceof PrehistoricEntity prehistoric && prehistoric != this
+                && isTame() && prehistoric.isTame());
+    }
+
+    /** Se usa tanto en los selectores de objetivos como en los ataques directos. */
+    @Override
+    public boolean canAttack(LivingEntity target) {
+        return !isCarcassEntity() && !isFriendlyTamedDinosaur(target)
+                && !(target instanceof PrehistoricEntity prehistoric && prehistoric.isCarcassEntity())
+                && super.canAttack(target);
+    }
+
+    /** Impide que objetivos de represalia/defensa vuelvan a asignar un aliado como blanco. */
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        if (target != null && !canAttack(target)) target = null;
+        super.setTarget(target);
+    }
+
+    /** Los cuerpos conservan la entidad y el renderizador original, pero no tienen IA ni combate. */
+    public boolean isCarcassEntity() {
+        return getPersistentData().getBoolean("psCarcass")
+                || (getCustomName() != null && "ps:carcass".equals(getCustomName().getString()));
+    }
 
     // ------------------------------------------------------------------ crecimiento y tamano
 
@@ -288,6 +324,12 @@ public abstract class PrehistoricEntity extends TamableAnimal {
     @Override
     public void aiStep() {
         super.aiStep();
+        if (isCarcassEntity()) {
+            setNoGravity(true);
+            setDeltaMovement(Vec3.ZERO);
+            setAction(EntityAction.SLEEPING);
+            return;
+        }
 
         // Crecimiento: se detiene si la criatura esta famelica.
         if (growthTicks < species().adultTicks() && getHunger() > 20) {
@@ -349,6 +391,9 @@ public abstract class PrehistoricEntity extends TamableAnimal {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
+        if (isCarcassEntity()) return false;
+        if (source.getEntity() instanceof PrehistoricEntity attacker
+                && attacker.isTame() && isTame()) return false;
         boolean result = super.hurt(source, amount);
         if (result && !level().isClientSide) {
             if (getAction() == EntityAction.SLEEPING) setAction(EntityAction.NONE);
@@ -438,9 +483,16 @@ public abstract class PrehistoricEntity extends TamableAnimal {
                     playWarnSound();
                     return InteractionResult.CONSUME;
                 }
-                if (method == TameMethod.TRUST && tameCooldown > 0) {
-                    player.displayClientMessage(Component.translatable("prehistoricsurvival.message.too_soon",
-                            (tameCooldown + 19) / 20), true);
+                if (method == TameMethod.FRILL && !player.isShiftKeyDown()) {
+                    player.displayClientMessage(Component.translatable("prehistoricsurvival.message.frill_approach"), true);
+                    setTameProgress(Math.max(0, getTameProgress() - 5));
+                    playWarnSound();
+                    return InteractionResult.CONSUME;
+                }
+                if ((method == TameMethod.TRUST || method == TameMethod.FRILL) && tameCooldown > 0) {
+                    String message = method == TameMethod.FRILL
+                            ? "prehistoricsurvival.message.frill_wait" : "prehistoricsurvival.message.too_soon";
+                    player.displayClientMessage(Component.translatable(message, (tameCooldown + 19) / 20), true);
                     return InteractionResult.CONSUME;
                 }
                 if (tameCooldown > 0) return InteractionResult.CONSUME;
@@ -461,9 +513,11 @@ public abstract class PrehistoricEntity extends TamableAnimal {
         addHunger(species().foodValue());
         tameCooldown = switch (tameMethod()) {
             case SEDATE -> 60;
-            case TRUST -> 3000;      // la confianza necesita tiempo: una comida cada 2,5 minutos
+            case FRILL -> 200;       // diez segundos entre ofrecimientos; cada uno activa la exhibicion de la gorguera
+            case TRUST -> 3000;      // metodo legado
             default -> 100;
         };
+        onTamingFoodAccepted(player);
         gameEvent(GameEvent.EAT);
 
         if (progress >= 100) {
@@ -478,6 +532,9 @@ public abstract class PrehistoricEntity extends TamableAnimal {
                     5, 0.3, 0.3, 0.3, 0.02);
         }
     }
+
+    /** Efecto propio que una especie puede ejecutar al aceptar comida de domesticacion. */
+    protected void onTamingFoodAccepted(Player player) {}
 
     /** Se desactiva la cria por amor de vanilla: la reproduccion con huevos y nidos llegara en la v0.2. */
     @Override
@@ -500,13 +557,17 @@ public abstract class PrehistoricEntity extends TamableAnimal {
             text.append(Component.translatable("prehistoricsurvival.label.alpha")
                     .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)).append(Component.literal(" "));
         }
+        text.append(Component.literal(isFemale() ? "♀ " : "♂ ")
+                .withStyle(isFemale() ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.AQUA));
         text.append(super.getDisplayName());
-        if (getStage() != GrowthStage.ADULT) {
-            text.append(Component.literal(" (")).append(Component.translatable(getStage() == GrowthStage.BABY
-                    ? "prehistoricsurvival.stage.baby" : "prehistoricsurvival.stage.teen")).append(Component.literal(")"));
-        }
+        text.append(Component.literal(" · ").withStyle(ChatFormatting.DARK_GRAY));
+        text.append(Component.translatable(switch (getStage()) {
+            case BABY -> "prehistoricsurvival.stage.baby";
+            case JUVENILE -> "prehistoricsurvival.stage.teen";
+            case ADULT -> "prehistoricsurvival.stage.adult";
+        }).withStyle(ChatFormatting.GRAY));
         text.append(Component.literal("  Lv." + getCreatureLevel()));
-        text.append(Component.literal("  " + Math.round(getHealth()) + "/" + Math.round(getMaxHealth()) + " \u2665"));
+        text.append(Component.literal("  " + Math.round(getHealth()) + "/" + Math.round(getMaxHealth()) + " ♥"));
         if (!isTame() && getTameProgress() > 0) {
             text.append(Component.literal("  "))
                     .append(Component.translatable("prehistoricsurvival.label.taming", getTameProgress()));
@@ -574,6 +635,7 @@ public abstract class PrehistoricEntity extends TamableAnimal {
             c.putDouble("Y", carcassPos.y);
             c.putDouble("Z", carcassPos.z);
             c.putInt("Food", carcassFood);
+            if (carcassEntityUUID != null) c.putUUID("CorpseUUID", carcassEntityUUID);
             ListTag items = new ListTag();
             for (ItemStack stack : carcassItems) items.add(stack.save(new CompoundTag()));
             c.put("Items", items);
@@ -603,11 +665,13 @@ public abstract class PrehistoricEntity extends TamableAnimal {
         fatherVariant = tag.getInt("FatherVariant");
         fatherAlpha = tag.getBoolean("FatherAlpha");
         carcassPos = null;
+        carcassEntityUUID = null;
         carcassItems.clear();
         if (tag.contains("Carcass", Tag.TAG_COMPOUND)) {
             CompoundTag c = tag.getCompound("Carcass");
             carcassPos = new Vec3(c.getDouble("X"), c.getDouble("Y"), c.getDouble("Z"));
             carcassFood = c.getInt("Food");
+            carcassEntityUUID = c.hasUUID("CorpseUUID") ? c.getUUID("CorpseUUID") : null;
             ListTag items = c.getList("Items", Tag.TAG_COMPOUND);
             for (int i = 0; i < items.size(); i++) carcassItems.add(ItemStack.of(items.getCompound(i)));
         }
@@ -678,12 +742,22 @@ public abstract class PrehistoricEntity extends TamableAnimal {
     public boolean isCarnivore() { return species().carnivore(); }
     public boolean hasCarcass() { return carcassPos != null; }
     @Nullable public Vec3 getCarcassPos() { return carcassPos; }
+    @Nullable public UUID getCarcassEntityUUID() { return carcassEntityUUID; }
+    @Nullable public Entity getCarcassEntity() {
+        return carcassEntityUUID != null && level() instanceof ServerLevel server
+                ? server.getEntity(carcassEntityUUID) : null;
+    }
     public int getCarcassFood() { return carcassFood; }
 
     public void setCarcass(Vec3 pos, int food, List<ItemStack> items) {
+        setCarcass(pos, food, items, null);
+    }
+
+    public void setCarcass(Vec3 pos, int food, List<ItemStack> items, @Nullable UUID corpseUUID) {
         this.carcassPos = pos;
         this.carcassFood = food;
         this.carcassTicks = 0;
+        this.carcassEntityUUID = corpseUUID;
         this.carcassItems.clear();
         this.carcassItems.addAll(items);
     }
@@ -696,7 +770,7 @@ public abstract class PrehistoricEntity extends TamableAnimal {
         if (carcassPos == null) return;
         Level level = level();
         for (ItemStack stack : carcassItems) {
-            int count = Mth.ceil(stack.getCount() * leftoverFraction);
+            int count = Mth.ceil(stack.getCount() * Mth.clamp(leftoverFraction, 0.0f, 1.0f));
             if (count > 0) {
                 ItemStack drop = stack.copy();
                 drop.setCount(count);
@@ -707,8 +781,12 @@ public abstract class PrehistoricEntity extends TamableAnimal {
             level.addFreshEntity(new ItemEntity(level, carcassPos.x, carcassPos.y + 0.2, carcassPos.z,
                     new ItemStack(Items.BONE, 1 + getRandom().nextInt(2))));
         }
+        // Al terminar o interrumpirse la comida, el cuerpo visual no debe quedar huérfano.
+        Entity body = getCarcassEntity();
+        if (body != null) body.discard();
         carcassItems.clear();
         carcassPos = null;
+        carcassEntityUUID = null;
         carcassFood = 0;
         carcassTicks = 0;
     }

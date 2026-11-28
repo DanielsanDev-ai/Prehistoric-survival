@@ -75,7 +75,7 @@ def run():
         "teclas del teclado) pasas las páginas de cada entrada.",
         "El libro crece con el mod: cada versión añade páginas nuevas, marcadas con NUEVO mientras estés en esa "
         "versión. Si lo pierdes, se fabrica con un libro y un cuero.",
-    ], facts=["Versión: 0.3.0", "Criaturas: 4", "Secciones: 8"])
+    ], facts=["Versión: 0.4.0", "Criaturas: 4", "Secciones: 8"], since="0.4.0")
 
     E("how_to_read", "intro", 2, "Cómo usar este libro", "How to use this book", [
         "Cada criatura tiene una ficha con su modelo 3D real: se mueve con tu ratón. Las que muestran varias "
@@ -136,11 +136,13 @@ def run():
         "Tamaño real: ~1 m de cadera y ~4 m de largo. Caza animales pequeños y es territorial: advierte a 12 "
         "bloques (más cerca de su nido).",
         "Dónde encontrarlo: junglas, pantanos, manglares y bosques, en grupos de 1 o 2.",
-        "Cómo domesticarlo: CONFIANZA Y TIEMPO. Dale pescado crudo (bacalao, salmón o pez tropical) una vez cada "
-        "2 minutos y medio, sin atacarlo. Necesita 5 pescados (más con el nivel).",
+        "Cómo domesticarlo: EXHIBICIÓN DE GORGUERA. Acércate agachado y ofrece pescado crudo (bacalao, salmón o "
+        "pez tropical). Cada ofrecimiento correcto hace que despliegue la gorguera y responda con su cascabeleo. "
+        "Espera 10 segundos entre ofrecimientos. A nivel 1 necesita 4 pescados; el nivel y la condición alfa "
+        "pueden aumentar la cantidad.",
         "Pone sus huevos en nidos de barro. Suelta carne y glándulas de veneno.",
-    ], facts=["Dieta: carnívoro", "Cadera: ~1 m", "Vida: 40, daño: 6", "Tame: pescado+tiempo", "Drop: glándula"],
-      preview=prev("dilophosaurus", ("baby", "teen", "adult", "alpha")))
+    ], facts=["Dieta: carnívoro", "Cadera: ~1 m", "Vida: 40, daño: 6", "Tame: gorguera + pescado", "Drop: glándula"],
+      preview=prev("dilophosaurus", ("baby", "teen", "adult", "alpha")), since="0.4.0")
 
     # ------------------------------------------------------------------ VIDA Y CRIANZA
     E("growth", "life", 1, "Etapas de crecimiento", "Growth stages", [
@@ -223,7 +225,7 @@ def run():
         "No lo ataques: cada golpe te quita confianza (-20%), y la confianza se pierde sola si lo dejas.",
         "Una vez domesticada: te sigue, defiende al dueño, se sienta o se levanta con clic derecho con la mano "
         "vacía, y se alimenta y cura con su comida. Sus crías nacen domesticadas.",
-    ], facts=["Dodo: comida", "Raptor: sigilo", "Dilo: confianza", "T. rex: sedación"])
+    ], facts=["Dodo: comida", "Raptor: sigilo", "Dilo: gorguera + pescado", "T. rex: sedación"], since="0.4.0")
 
     E("taming_dodo", "taming", 2, "Domesticar un dodo", "Taming a dodo", [
         "Método: COMIDA. Dale semillas (trigo, remolacha, melón o calabaza) o bayas dulces con clic derecho.",
@@ -247,11 +249,14 @@ def run():
     ], preview=prev("tyrannosaurus", ("adult",)), facts=["Carne sedante", "+ carne cocinada", "10 comidas (nivel 1)"])
 
     E("taming_dilo", "taming", 5, "Domesticar un dilophosaurus", "Taming a dilophosaurus", [
-        "Método: CONFIANZA Y TIEMPO. Dale pescado crudo (bacalao, salmón o pez tropical) con clic derecho.",
-        "Solo acepta un pescado cada 2 minutos y medio; si lo intentas antes, te dirá cuánto falta. Necesita 5 "
-        "pescados a nivel 1 (unos 12 minutos).",
-        "Sus escupitajos ciegan y ralentizan: no lo provoques o perderás su confianza.",
-    ], preview=prev("dilophosaurus", ("adult",)), facts=["Pescado crudo", "1 cada 2,5 min", "5 pescados (nivel 1)"])
+        "Método: EXHIBICIÓN DE GORGUERA. Acércate agachado (Shift) y ofrece pescado crudo (bacalao, salmón "
+        "o pez tropical) con clic derecho. Debes seguir agachado en cada ofrecimiento.",
+        "Cada ofrecimiento aceptado hace que despliegue la gorguera y emita su sonido característico. Espera "
+        "10 segundos entre pescados; a nivel 1 necesita 4 ofrecimientos. Las criaturas de nivel alto y los alfas "
+        "pueden necesitar más.",
+        "Si te acercas de pie, se pone en guardia y pierdes un poco de confianza. Sus escupitajos ciegan y "
+        "ralentizan: no lo provoques.",
+    ], preview=prev("dilophosaurus", ("adult",)), facts=["Pescado crudo", "Agachado + gorguera", "10 s entre ofrecimientos", "4 pescados (nivel 1)"], since="0.4.0")
 
     E("sedation", "taming", 6, "Sedación y carne sedante", "Sedation and sedative meat", [
         "CARNE SEDANTE: carne de dinosaurio cruda + ojo de araña fermentado + bayas dulces (receta sin forma).",
@@ -276,8 +281,10 @@ def run():
         "La caza tiene dos fases: ACECHO (se acerca despacio mirando) y CARGA (sprint y mordisco). En manada, el "
         "primero avisa a los demás con una llamada y cada uno rodea a la presa desde un lado.",
         "Si el depredador baja del 25% de vida, abandona la lucha y huye.",
-        "Después de abatir a la presa, va a comérsela con animación de comer y deja huesos y restos.",
-    ], facts=["Solo con hambre", "Acecho > carga"])
+        "Después de abatir a la presa, va a comérsela con animación de comer y deja huesos y restos. Tras terminar "
+        "la animación de muerte, aparece el cuerpo de la misma criatura con su modelo y textura; se retira al "
+        "terminar de comer o tras un tiempo.",
+    ], facts=["Solo con hambre", "Acecho > carga"], since="0.4.0")
 
     E("sleep_noise", "behavior", 3, "Sueño y ruidos", "Sleep and noise", [
         "De noche las criaturas se acuestan poco a poco (verás la postura de dormir). Se despiertan al "
@@ -340,13 +347,16 @@ def run():
     # ------------------------------------------------------------------ NOVEDADES
     E("news_030", "news", 1, "Novedades 0.3.0", "What's new in 0.3.0", [
         "NUEVO: el Dilophosaurus, con gorguera, crestas y veneno que ralentiza y ciega.",
-        "NUEVO: Guía del Explorador (este libro), que se entrega al entrar por primera vez a un mundo.",
-        "NUEVO: modelos rediseñados con cuello en S, colas largas y plumas; etapa de adolescente con "
-        "proporciones propias.",
-        "NUEVO: alfas con púas, cuernos y brillo propio; sonidos nuevos más naturales y distintos para cada etapa.",
-        "NUEVO: nidos de barro y montículos, huevos de cuatro especies, nidos salvajes, cuidado parental e "
-        "incubación con efectos.",
+        "La Guía del Explorador reúne las páginas de cada criatura, crianza, domesticación, comportamiento y recursos. "
+        "Consulta Novedades para ver los cambios de la versión instalada.",
     ], facts=["Dilophosaurus", "Libro-guía", "Adolescentes", "Nidos y alfas"])
+
+    E("news_040", "news", 2, "Novedades 0.4.0", "What's new in 0.4.0", [
+        "MEJORA: los dinosaurios domesticados ya no se consideran enemigos entre sí y no deben atacarse por accidente.",
+        "MEJORA: el Dilophosaurus acepta pescado mientras te acercas agachado; cada ofrecimiento provoca una exhibición de su gorguera.",
+        "MEJORA: el nombre de cada dinosaurio muestra el símbolo de macho o hembra y su etapa: cría, juvenil o adulto.",
+        "MEJORA: cuando un carnívoro del mod abate una criatura, aparece el cuerpo de esa misma criatura mientras el depredador come.",
+    ], facts=["Aliados domesticados", "Domesticación con gorguera", "Sexo y etapa en el nombre", "Cadáveres visibles"], since="0.4.0")
 
 
 README = """GUIA DEL EXPLORADOR - COMO AÑADIR PAGINAS EN FUTURAS VERSIONES

@@ -47,9 +47,9 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Dilophosaurus (tamano real: ~1 m de cadera, ~4 m de largo). Depredador de emboscada con dos crestas
- * sobre el craneo y una gorguera que despliega al amenazar o escupir. Su habilidad: lanza un proyectil de
- * veneno que ralentiza y ciega (tiempo de reutilizacion de 10 s; 7 s el alfa).
- * Se domestica con CONFIANZA Y TIEMPO: pescado crudo, una vez cada 2,5 minutos, sin atacarlo.
+ * sobre el craneo y una gorguera que despliega al amenazar, escupir o aceptar pescado durante la domesticacion.
+ * Su habilidad: lanza un proyectil de veneno que ralentiza y ciega (recarga de 10 s; 7 s el alfa).
+ * Se domestica con una exhibicion de gorguera: acercamiento agachado y ofrecimientos de pescado.
  */
 public class DilophosaurusEntity extends PrehistoricEntity {
 
@@ -59,7 +59,7 @@ public class DilophosaurusEntity extends PrehistoricEntity {
             0.32,     // velocidad base
             12000,    // bebe: 10 min
             18000,    // adolescente: 15 min
-            5,        // pescados para domesticar (uno cada 2,5 min)
+            4,        // cuatro ofrecimientos de pescado para activar la confianza
             40,
             45,       // 1 de cada 45 es alfa
             1.9, 1.2f,
@@ -80,6 +80,7 @@ public class DilophosaurusEntity extends PrehistoricEntity {
     private int spitCooldown;
     private float frill;
     private float frillO;
+    private int tamingFrillTicks;
 
     public DilophosaurusEntity(EntityType<? extends DilophosaurusEntity> type, Level level) {
         super(type, level);
@@ -95,7 +96,19 @@ public class DilophosaurusEntity extends PrehistoricEntity {
 
     @Override public SpeciesData species() { return DATA; }
     @Override protected int variantCount() { return 3; }
-    @Override public TameMethod tameMethod() { return TameMethod.TRUST; }
+    @Override public TameMethod tameMethod() { return TameMethod.FRILL; }
+
+    /** Cada ofrecimiento correcto provoca una exhibicion breve y visible de la gorguera. */
+    @Override
+    protected void onTamingFoodAccepted(Player player) {
+        tamingFrillTicks = 50;
+        setAction(EntityAction.THREAT);
+        playFrillSound();
+        if (level() instanceof net.minecraft.server.level.ServerLevel server) {
+            server.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,
+                    getX(), getY() + getBbHeight() * 0.75, getZ(), 7, 0.35, 0.3, 0.35, 0.02);
+        }
+    }
 
     @Override
     protected boolean isTamingFood(ItemStack stack) {
@@ -164,7 +177,12 @@ public class DilophosaurusEntity extends PrehistoricEntity {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (!level().isClientSide && spitCooldown > 0) spitCooldown--;
+        if (!level().isClientSide) {
+            if (spitCooldown > 0) spitCooldown--;
+            if (tamingFrillTicks > 0 && --tamingFrillTicks == 0 && getAction() == EntityAction.THREAT) {
+                setAction(EntityAction.NONE);
+            }
+        }
 
         // Animacion de la gorguera: se despliega con suavidad al amenazar, escupir o atacar.
         frillO = frill;

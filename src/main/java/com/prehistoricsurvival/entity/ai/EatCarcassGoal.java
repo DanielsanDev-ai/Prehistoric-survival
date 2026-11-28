@@ -18,7 +18,7 @@ import net.minecraft.world.phys.Vec3;
  * Al terminar recupera hambre y vida y deja huesos y restos. Si lo interrumpen, el botin se suelta entero.
  */
 public class EatCarcassGoal extends Goal {
-    private static final int EAT_TICKS = 100;
+    private static final int EAT_TICKS = 160;
 
     private final PrehistoricEntity mob;
     private int eatTicks;
@@ -32,8 +32,13 @@ public class EatCarcassGoal extends Goal {
     @Override
     public boolean canUse() {
         Vec3 c = mob.getCarcassPos();
-        return c != null && mob.getTarget() == null && mob.getAction() == EntityAction.NONE
-                && !mob.isOrderedToSit() && mob.distanceToSqr(c) < 24.0 * 24.0;
+        if (c == null) return false;
+        if (mob.getCarcassEntityUUID() != null && mob.getCarcassEntity() == null) {
+            mob.consumeCarcass(1.0f);
+            return false;
+        }
+        return mob.getTarget() == null && mob.getAction() == EntityAction.NONE
+                && !mob.isCarcassEntity() && !mob.isOrderedToSit() && mob.distanceToSqr(c) < 24.0 * 24.0;
     }
 
     @Override
@@ -53,6 +58,11 @@ public class EatCarcassGoal extends Goal {
     public void tick() {
         Vec3 c = mob.getCarcassPos();
         if (c == null) return;
+        if (mob.getCarcassEntityUUID() != null && mob.getCarcassEntity() == null) {
+            mob.consumeCarcass(1.0f);
+            mob.setAction(EntityAction.NONE);
+            return;
+        }
         mob.getLookControl().setLookAt(c.x, c.y, c.z);
         if (eatTicks > 0) {
             mob.getNavigation().stop();
