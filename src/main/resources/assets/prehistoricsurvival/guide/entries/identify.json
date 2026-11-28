@@ -1,0 +1,51 @@
+{
+  "id": "identify",
+  "section": "life",
+  "order": 0,
+  "since": "0.3.1",
+  "title": {
+    "es": "Reconocer a tus criaturas",
+    "en": "Telling creatures apart"
+  },
+  "facts": [
+    {
+      "es": "♂ azul = macho"
+    },
+    {
+      "es": "♀ rosa = hembra"
+    },
+    {
+      "es": "Verde: cría"
+    },
+    {
+      "es": "Amarillo: adolescente"
+    },
+    {
+      "es": "Gris: adulto"
+    }
+  ],
+  "text": [
+    {
+      "es": "Sobre cada criatura (a menos de 16 bloques, o mirándola hasta 32) verás su ficha: SEXO, nombre, nivel, vida y ETAPA."
+    },
+    {
+      "es": "SEXO: el símbolo azul ♂ es un macho y el rosa ♀ es una hembra. Sirve para emparejarlos: hace falta un macho y una hembra."
+    },
+    {
+      "es": "ETAPA: entre corchetes, en verde [Cría], en amarillo [Adolescente] y en gris [Adulto]. Solo los adultos se reproducen."
+    },
+    {
+      "es": "Un ALFA lleva además la palabra Alfa en dorado. Los machos y las hembras también se distinguen por su aspecto (color de la cresta y la garganta, tamaño: las hembras de T. rex son más grandes)."
+    }
+  ],
+  "preview": {
+    "entity": "prehistoricsurvival:velociraptor",
+    "stage": "baby",
+    "alpha": false,
+    "stages": [
+      "baby",
+      "teen",
+      "adult"
+    ]
+  }
+}

@@ -114,7 +114,7 @@ for name in re.findall(r'ENTITIES\.register\("([^"]+)"', ents):
     for c, L in lang.items():
         if f"entity.prehistoricsurvival.{name}" not in L:
             err(f"entidad {name} sin nombre ({c})")
-    if name != "venom_spit":
+    if name not in ("venom_spit", "carcass"):
         for sub in ("loot_tables/entities/%s.json", "forge/biome_modifier/%s_spawns.json", "tags/worldgen/biome/%s_habitat.json"):
             if not os.path.exists(f"{D}/{sub % name}"):
                 err(f"entidad {name}: falta {sub % name}")

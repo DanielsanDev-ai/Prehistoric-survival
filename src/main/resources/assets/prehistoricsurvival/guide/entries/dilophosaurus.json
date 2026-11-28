@@ -2,7 +2,7 @@
   "id": "dilophosaurus",
   "section": "creatures",
   "order": 4,
-  "since": "0.4.0",
+  "since": "0.3.0",
   "title": {
     "es": "Dilophosaurus",
     "en": "Dilophosaurus"
@@ -18,7 +18,7 @@
       "es": "Vida: 40, daño: 6"
     },
     {
-      "es": "Tame: gorguera + pescado"
+      "es": "Tame: escudo (duelo)"
     },
     {
       "es": "Drop: glándula"
@@ -38,10 +38,10 @@
       "es": "Dónde encontrarlo: junglas, pantanos, manglares y bosques, en grupos de 1 o 2."
     },
     {
-      "es": "Cómo domesticarlo: EXHIBICIÓN DE GORGUERA. Acércate agachado y ofrece pescado crudo (bacalao, salmón o pez tropical). Cada ofrecimiento correcto hace que despliegue la gorguera y responda con su cascabeleo. Espera 10 segundos entre ofrecimientos. A nivel 1 necesita 4 pescados; el nivel y la condición alfa pueden aumentar la cantidad."
+      "es": "Cómo domesticarlo: DUELO DE VALENTÍA. Plántale cara con un escudo levantado y bloquea sus escupitajos: cada bloqueo le demuestra tu valor. Con 4 bloqueos (más con el nivel) te respeta. Dura unos 20 segundos."
     },
     {
-      "es": "Pone sus huevos en nidos de barro. Suelta carne y glándulas de veneno."
+      "es": "Pone sus huevos en nidos de barro. Suelta carne y glándulas de veneno. El pescado crudo cura a uno ya domesticado."
     }
   ],
   "preview": {

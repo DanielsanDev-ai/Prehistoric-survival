@@ -2,7 +2,7 @@
   "id": "taming",
   "section": "taming",
   "order": 1,
-  "since": "0.4.0",
+  "since": "0.3.0",
   "title": {
     "es": "Domesticar: lo básico",
     "en": "Taming basics"
@@ -15,7 +15,7 @@
       "es": "Raptor: sigilo"
     },
     {
-      "es": "Dilo: gorguera + pescado"
+      "es": "Dilo: duelo"
     },
     {
       "es": "T. rex: sedación"
@@ -33,6 +33,9 @@
     },
     {
       "es": "Una vez domesticada: te sigue, defiende al dueño, se sienta o se levanta con clic derecho con la mano vacía, y se alimenta y cura con su comida. Sus crías nacen domesticadas."
+    },
+    {
+      "es": "Tus mascotas nunca se atacan entre sí: aunque golpees a una por error, las demás no la tratan como enemiga."
     }
   ]
 }

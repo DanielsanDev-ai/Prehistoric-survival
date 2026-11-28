@@ -4,6 +4,7 @@ import com.prehistoricsurvival.PrehistoricSurvival;
 import com.prehistoricsurvival.client.model.DodoModel;
 import com.prehistoricsurvival.client.model.TheropodModel;
 import com.prehistoricsurvival.client.model.TheropodSpecs;
+import com.prehistoricsurvival.client.renderer.CarcassRenderer;
 import com.prehistoricsurvival.client.renderer.DilophosaurusRenderer;
 import com.prehistoricsurvival.client.renderer.DodoRenderer;
 import com.prehistoricsurvival.client.renderer.TyrannosaurusRenderer;
@@ -33,6 +34,7 @@ public final class ClientEvents {
         event.registerEntityRenderer(ModEntities.TYRANNOSAURUS.get(), TyrannosaurusRenderer::new);
         event.registerEntityRenderer(ModEntities.DILOPHOSAURUS.get(), DilophosaurusRenderer::new);
         event.registerEntityRenderer(ModEntities.VENOM_SPIT.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.CARCASS.get(), CarcassRenderer::new);
     }
 
     private ClientEvents() {}

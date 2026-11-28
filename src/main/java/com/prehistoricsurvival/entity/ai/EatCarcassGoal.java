@@ -2,6 +2,7 @@ package com.prehistoricsurvival.entity.ai;
 
 import java.util.EnumSet;
 
+import com.prehistoricsurvival.entity.CarcassEntity;
 import com.prehistoricsurvival.entity.EntityAction;
 import com.prehistoricsurvival.entity.PrehistoricEntity;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -18,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
  * Al terminar recupera hambre y vida y deja huesos y restos. Si lo interrumpen, el botin se suelta entero.
  */
 public class EatCarcassGoal extends Goal {
-    private static final int EAT_TICKS = 160;
+    private static final int EAT_TICKS = 100;
 
     private final PrehistoricEntity mob;
     private int eatTicks;
@@ -32,13 +33,8 @@ public class EatCarcassGoal extends Goal {
     @Override
     public boolean canUse() {
         Vec3 c = mob.getCarcassPos();
-        if (c == null) return false;
-        if (mob.getCarcassEntityUUID() != null && mob.getCarcassEntity() == null) {
-            mob.consumeCarcass(1.0f);
-            return false;
-        }
-        return mob.getTarget() == null && mob.getAction() == EntityAction.NONE
-                && !mob.isCarcassEntity() && !mob.isOrderedToSit() && mob.distanceToSqr(c) < 24.0 * 24.0;
+        return c != null && mob.getTarget() == null && mob.getAction() == EntityAction.NONE
+                && !mob.isOrderedToSit() && mob.distanceToSqr(c) < 24.0 * 24.0;
     }
 
     @Override
@@ -58,15 +54,12 @@ public class EatCarcassGoal extends Goal {
     public void tick() {
         Vec3 c = mob.getCarcassPos();
         if (c == null) return;
-        if (mob.getCarcassEntityUUID() != null && mob.getCarcassEntity() == null) {
-            mob.consumeCarcass(1.0f);
-            mob.setAction(EntityAction.NONE);
-            return;
-        }
         mob.getLookControl().setLookAt(c.x, c.y, c.z);
         if (eatTicks > 0) {
             mob.getNavigation().stop();
             eatTicks--;
+            CarcassEntity body = mob.getCarcassEntity();
+            if (body != null && eatTicks % 5 == 0) body.setEaten(1.0f - eatTicks / (float) EAT_TICKS);   // se va consumiendo
             if (eatTicks % 20 == 0 && mob.level() instanceof ServerLevel level) {
                 level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.BEEF)),
                         c.x, c.y + 0.4, c.z, 8, 0.25, 0.2, 0.25, 0.05);

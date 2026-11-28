@@ -31,16 +31,14 @@ public class HuntGoal extends Goal {
         setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
     }
 
-    private boolean valid(LivingEntity t) {
-        return t.isAlive() && mob.canAttack(t)
-                && !(t instanceof Player p && (p.isCreative() || p.isSpectator()));
+    private static boolean valid(LivingEntity t) {
+        return t.isAlive() && !(t instanceof Player p && (p.isCreative() || p.isSpectator()));
     }
 
     @Override
     public boolean canUse() {
         LivingEntity t = mob.getTarget();
-        return t != null && valid(t) && !mob.isCarcassEntity() && !mob.hasCarcass()
-                && !mob.isOrderedToSit() && !mob.isSedated()
+        return t != null && valid(t) && mob.canAttack(t) && !mob.isOrderedToSit() && !mob.isSedated()
                 && mob.getAction() != EntityAction.SLEEPING;
     }
 
@@ -111,7 +109,7 @@ public class HuntGoal extends Goal {
         double r = mob.species().alertRadius();
         List<PrehistoricEntity> pack = mob.level().getEntitiesOfClass(PrehistoricEntity.class,
                 mob.getBoundingBox().inflate(r, 6.0, r),
-                e -> e != mob && e.getType() == mob.getType() && e.isAlive() && !e.isCarcassEntity() && !e.isTame()
+                e -> e != mob && e.getType() == mob.getType() && e.isAlive() && !e.isTame()
                         && !e.isBaby() && e.getTarget() == null && !e.isSedated());
         for (PrehistoricEntity e : pack) {
             e.setTarget(mob.getTarget());

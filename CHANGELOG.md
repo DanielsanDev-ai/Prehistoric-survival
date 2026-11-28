@@ -1,17 +1,22 @@
 # Changelog
 
-## 0.4.0
+## 0.3.1
+Arreglado
+- **Las mascotas ya no se atacan entre sí.** Al golpear a una (aunque fuera por error), las demás la atacaban porque la
+  meta "defender al dueño" no distinguía a las otras mascotas del mismo dueño. Ahora ninguna mascota elige como objetivo
+  a su dueño ni a otra mascota suya (dinos, lobos, gatos, caballos domesticados…), no se hacen daño entre sí y el veneno
+  del dilophosaurus domesticado no daña a su dueño ni a sus mascotas.
 
-Correcciones y mejoras
-- **Alianzas entre dinosaurios domesticados**: los dinosaurios domesticados ya no pueden seleccionarse entre sí como objetivos, no se hacen daño entre ellos y los objetivos de represalia pasan por la misma comprobación de aliados.
-- **Domesticación del Dilophosaurus**: reemplaza la espera de 2,5 minutos por cuatro ofrecimientos de pescado (puede variar con el nivel y si es alfa), realizados agachado y separados por 10 segundos. Cada ofrecimiento correcto activa el sonido y la animación de despliegue de la gorguera.
-- **Nombre identificativo**: añade el símbolo ♂/♀ y la etapa Cría/Juvenil/Adulto directamente al nombre de cada dinosaurio. No añade una pantalla o interfaz nueva.
-- **Cadáveres visibles**: al morir una criatura cazada por un carnívoro del mod, se conserva una copia visual de la entidad original con su modelo, textura y equipamiento. La copia aparece al finalizar la animación de muerte para evitar cuerpos superpuestos. El depredador se alimenta junto al cuerpo; el cadáver se retira al terminar de comer o tras 60 segundos. Se preservan los objetos obtenidos de la presa.
-- **Compatibilidad de datos**: los datos nuevos son opcionales y no alteran los campos anteriores de las criaturas ni los huevos.
-
-Verificación
-- El validador estático pasa: 54 archivos Java, 112 JSON, 62 texturas y 82 sonidos.
-- La compilación Forge y la prueba dentro de Minecraft aún están pendientes; deben confirmarse con GitHub Actions y en el juego.
+Nuevo
+- **Domesticación del dilophosaurus rediseñada: duelo de valentía.** Se acaba el pescado cada 2,5 minutos. Ahora hay que
+  plantarle cara con un escudo levantado y bloquear sus escupitajos: cada bloqueo da +25% de respeto (4 a nivel 1) y el
+  duelo dura ~20 s. El pescado crudo queda solo para curarlo. Un dilophosaurus salvaje escupe a un jugador cada 5 s.
+- **Sexo y etapa visibles** sobre cada criatura: ♂ azul (macho) / ♀ rosa (hembra) y [Cría] verde, [Adolescente]
+  amarillo, [Adulto] gris.
+- **Cuerpos visibles**: la presa abatida por un depredador cae con su animación de muerte y queda tendida en el suelo
+  con su modelo real (tipo, edad, sexo, color, alfa); mientras el depredador come, el cuerpo se va consumiendo y
+  desaparece al terminar dejando huesos y restos. Si nadie lo come se desvanece a los 5 minutos.
+- El libro-guía explica todo lo nuevo (entrada "Reconocer a tus criaturas" y "Novedades 0.3.1").
 
 ## 0.3.0
 Nuevo

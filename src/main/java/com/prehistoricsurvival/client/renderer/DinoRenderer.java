@@ -54,7 +54,7 @@ public class DinoRenderer<T extends PrehistoricEntity, M extends EntityModel<T>>
     /** Nombre, nivel y vida solo se ven de cerca (o mirando a la criatura hasta 32 bloques). */
     @Override
     protected boolean shouldShowName(T entity) {
-        if (entity.isCarcassEntity()) return false;
+        if (entity.hideNameTag) return false;
         double distance = this.entityRenderDispatcher.distanceToSqr(entity);
         return distance < 16.0 * 16.0
                 || (distance < 32.0 * 32.0 && entity == this.entityRenderDispatcher.crosshairPickEntity);

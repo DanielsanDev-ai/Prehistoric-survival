@@ -2,14 +2,14 @@
   "id": "welcome",
   "section": "intro",
   "order": 1,
-  "since": "0.4.0",
+  "since": "0.3.0",
   "title": {
     "es": "Bienvenido, explorador",
     "en": "Welcome, explorer"
   },
   "facts": [
     {
-      "es": "Versión: 0.4.0"
+      "es": "Versión: 0.3.1"
     },
     {
       "es": "Criaturas: 4"

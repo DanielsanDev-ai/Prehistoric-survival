@@ -8,8 +8,8 @@ public enum TameMethod {
     STEALTH,
     /** Sedarlo con carne sedante y alimentarlo mientras duerme (tyrannosaurus). */
     SEDATE,
-    /** Mostrar la gorguera y ofrecer pescado agachado en varias rondas cortas (dilophosaurus). */
-    FRILL,
-    /** Metodo legado; se conserva para no romper referencias de versiones anteriores. */
-    TRUST
+    /** Confianza y tiempo: pescado, una vez cada pocos minutos, sin atacarlo (dilophosaurus). */
+    TRUST,
+    /** Prueba de valentia: bloquear con un escudo sus escupitajos hasta que te respete (dilophosaurus). */
+    DUEL
 }

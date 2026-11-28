@@ -18,7 +18,9 @@ import com.prehistoricsurvival.entity.ai.VenomSpitGoal;
 import com.prehistoricsurvival.registry.ModEntities;
 import com.prehistoricsurvival.registry.ModSounds;
 import com.prehistoricsurvival.registry.ModTags;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -47,9 +49,11 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Dilophosaurus (tamano real: ~1 m de cadera, ~4 m de largo). Depredador de emboscada con dos crestas
- * sobre el craneo y una gorguera que despliega al amenazar, escupir o aceptar pescado durante la domesticacion.
- * Su habilidad: lanza un proyectil de veneno que ralentiza y ciega (recarga de 10 s; 7 s el alfa).
- * Se domestica con una exhibicion de gorguera: acercamiento agachado y ofrecimientos de pescado.
+ * sobre el craneo y una gorguera que despliega al amenazar o escupir. Su habilidad: lanza un proyectil de
+ * veneno que ralentiza y ciega (tiempo de reutilizacion de 10 s; 7 s el alfa).
+ * Se domestica con un DUELO DE VALENTIA: hay que plantarle cara con un escudo levantado y bloquear sus escupitajos;
+ * cada bloqueo le demuestra tu valor (+25%) y con 4 (mas con el nivel) te respeta. Dura ~20 segundos.
+ * El pescado crudo solo sirve para curar a un dilophosaurus ya domesticado.
  */
 public class DilophosaurusEntity extends PrehistoricEntity {
 
@@ -59,7 +63,7 @@ public class DilophosaurusEntity extends PrehistoricEntity {
             0.32,     // velocidad base
             12000,    // bebe: 10 min
             18000,    // adolescente: 15 min
-            4,        // cuatro ofrecimientos de pescado para activar la confianza
+            4,        // escupitajos bloqueados para ganarse su respeto (nivel 1)
             40,
             45,       // 1 de cada 45 es alfa
             1.9, 1.2f,
@@ -80,7 +84,6 @@ public class DilophosaurusEntity extends PrehistoricEntity {
     private int spitCooldown;
     private float frill;
     private float frillO;
-    private int tamingFrillTicks;
 
     public DilophosaurusEntity(EntityType<? extends DilophosaurusEntity> type, Level level) {
         super(type, level);
@@ -96,19 +99,7 @@ public class DilophosaurusEntity extends PrehistoricEntity {
 
     @Override public SpeciesData species() { return DATA; }
     @Override protected int variantCount() { return 3; }
-    @Override public TameMethod tameMethod() { return TameMethod.FRILL; }
-
-    /** Cada ofrecimiento correcto provoca una exhibicion breve y visible de la gorguera. */
-    @Override
-    protected void onTamingFoodAccepted(Player player) {
-        tamingFrillTicks = 50;
-        setAction(EntityAction.THREAT);
-        playFrillSound();
-        if (level() instanceof net.minecraft.server.level.ServerLevel server) {
-            server.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,
-                    getX(), getY() + getBbHeight() * 0.75, getZ(), 7, 0.35, 0.3, 0.35, 0.02);
-        }
-    }
+    @Override public TameMethod tameMethod() { return TameMethod.DUEL; }
 
     @Override
     protected boolean isTamingFood(ItemStack stack) {
@@ -171,18 +162,27 @@ public class DilophosaurusEntity extends PrehistoricEntity {
         spit.shoot(dx, dy + horizontal * 0.1, dz, 1.3f, 2.0f);
         level().addFreshEntity(spit);
         playSound(ModSounds.DILO_SPIT.get(), 1.0f, getVoicePitch());
-        spitCooldown = isAlpha() ? 140 : 200;
+        // Ante un jugador salvaje escupe mas seguido: ese es el ritmo del duelo (bloquear con el escudo).
+        boolean duel = !isTame() && target instanceof Player;
+        spitCooldown = duel ? (isAlpha() ? 80 : 100) : (isAlpha() ? 140 : 200);
+    }
+
+    /** Un jugador bloqueo el escupitajo con el escudo: el dilophosaurus salvaje lo respeta un poco mas. */
+    public void onSpitBlocked(Player player) {
+        if (isTame()) return;
+        if (addRespect(player)) {
+            player.displayClientMessage(Component.translatable("prehistoricsurvival.message.respect"), true);
+            level().playSound(null, blockPosition(), ModSounds.DILO_AMBIENT.get(), SoundSource.NEUTRAL, 1.0f, 1.2f);
+        } else {
+            player.displayClientMessage(Component.translatable("prehistoricsurvival.message.respect_progress", getTameProgress()), true);
+            playFrillSound();
+        }
     }
 
     @Override
     public void aiStep() {
         super.aiStep();
-        if (!level().isClientSide) {
-            if (spitCooldown > 0) spitCooldown--;
-            if (tamingFrillTicks > 0 && --tamingFrillTicks == 0 && getAction() == EntityAction.THREAT) {
-                setAction(EntityAction.NONE);
-            }
-        }
+        if (!level().isClientSide && spitCooldown > 0) spitCooldown--;
 
         // Animacion de la gorguera: se despliega con suavidad al amenazar, escupir o atacar.
         frillO = frill;

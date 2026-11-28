@@ -1,6 +1,7 @@
 package com.prehistoricsurvival.registry;
 
 import com.prehistoricsurvival.PrehistoricSurvival;
+import com.prehistoricsurvival.entity.CarcassEntity;
 import com.prehistoricsurvival.entity.DilophosaurusEntity;
 import com.prehistoricsurvival.entity.DodoEntity;
 import com.prehistoricsurvival.entity.VenomSpitEntity;
@@ -50,6 +51,15 @@ public final class ModEntities {
                     .clientTrackingRange(4)
                     .updateInterval(10)
                     .build("venom_spit"));
+
+    /** Cuerpo visible de una presa abatida por un depredador. */
+    public static final RegistryObject<EntityType<CarcassEntity>> CARCASS = ENTITIES.register("carcass",
+            () -> EntityType.Builder.<CarcassEntity>of(CarcassEntity::new, MobCategory.MISC)
+                    .sized(3.0f, 1.5f)
+                    .clientTrackingRange(10)
+                    .updateInterval(20)
+                    .fireImmune()
+                    .build("carcass"));
 
     private ModEntities() {}
 }

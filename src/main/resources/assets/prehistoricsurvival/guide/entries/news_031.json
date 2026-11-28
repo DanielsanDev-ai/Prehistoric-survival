@@ -1,0 +1,38 @@
+{
+  "id": "news_031",
+  "section": "news",
+  "order": 0,
+  "since": "0.3.1",
+  "title": {
+    "es": "Novedades 0.3.1",
+    "en": "What's new in 0.3.1"
+  },
+  "facts": [
+    {
+      "es": "Mascotas aliadas"
+    },
+    {
+      "es": "Duelo del dilo"
+    },
+    {
+      "es": "Sexo y etapa"
+    },
+    {
+      "es": "Cuerpos visibles"
+    }
+  ],
+  "text": [
+    {
+      "es": "ARREGLADO: tus mascotas ya no se atacan entre sí. Antes, si golpeabas por error a una, las demás creían que debían defender a su dueño y la atacaban."
+    },
+    {
+      "es": "NUEVO: el dilophosaurus se domestica con un duelo de valentía: bloquea sus escupitajos con un escudo. Es mucho más rápido."
+    },
+    {
+      "es": "NUEVO: sexo (♂/♀) y etapa (Cría/Adolescente/Adulto) visibles sobre cada criatura."
+    },
+    {
+      "es": "NUEVO: las presas abatidas por un depredador caen con su animación de muerte y quedan tendidas; el cuerpo se ve y se va consumiendo mientras el depredador come."
+    }
+  ]
+}

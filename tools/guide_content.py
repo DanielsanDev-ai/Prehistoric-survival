@@ -15,7 +15,7 @@ import generate_assets as g
 
 GUIDE = os.path.join(g.ASSETS, "guide")
 ENTRIES = os.path.join(GUIDE, "entries")
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 
 SECTIONS = [
     ("intro", 1, "Bienvenida", "Welcome"),
@@ -36,7 +36,7 @@ def tr(es, en=None):
     return d
 
 
-def E(entry_id, section, order, title_es, title_en, text, facts=(), preview=None, since=VERSION):
+def E(entry_id, section, order, title_es, title_en, text, facts=(), preview=None, since="0.3.0"):
     data = {"id": entry_id, "section": section, "order": order, "since": since,
             "title": tr(title_es, title_en),
             "facts": [tr(f) for f in facts],
@@ -75,7 +75,7 @@ def run():
         "teclas del teclado) pasas las páginas de cada entrada.",
         "El libro crece con el mod: cada versión añade páginas nuevas, marcadas con NUEVO mientras estés en esa "
         "versión. Si lo pierdes, se fabrica con un libro y un cuero.",
-    ], facts=["Versión: 0.4.0", "Criaturas: 4", "Secciones: 8"], since="0.4.0")
+    ], facts=["Versión: 0.3.1", "Criaturas: 4", "Secciones: 8"])
 
     E("how_to_read", "intro", 2, "Cómo usar este libro", "How to use this book", [
         "Cada criatura tiene una ficha con su modelo 3D real: se mueve con tu ratón. Las que muestran varias "
@@ -136,13 +136,11 @@ def run():
         "Tamaño real: ~1 m de cadera y ~4 m de largo. Caza animales pequeños y es territorial: advierte a 12 "
         "bloques (más cerca de su nido).",
         "Dónde encontrarlo: junglas, pantanos, manglares y bosques, en grupos de 1 o 2.",
-        "Cómo domesticarlo: EXHIBICIÓN DE GORGUERA. Acércate agachado y ofrece pescado crudo (bacalao, salmón o "
-        "pez tropical). Cada ofrecimiento correcto hace que despliegue la gorguera y responda con su cascabeleo. "
-        "Espera 10 segundos entre ofrecimientos. A nivel 1 necesita 4 pescados; el nivel y la condición alfa "
-        "pueden aumentar la cantidad.",
-        "Pone sus huevos en nidos de barro. Suelta carne y glándulas de veneno.",
-    ], facts=["Dieta: carnívoro", "Cadera: ~1 m", "Vida: 40, daño: 6", "Tame: gorguera + pescado", "Drop: glándula"],
-      preview=prev("dilophosaurus", ("baby", "teen", "adult", "alpha")), since="0.4.0")
+        "Cómo domesticarlo: DUELO DE VALENTÍA. Plántale cara con un escudo levantado y bloquea sus escupitajos: "
+        "cada bloqueo le demuestra tu valor. Con 4 bloqueos (más con el nivel) te respeta. Dura unos 20 segundos.",
+        "Pone sus huevos en nidos de barro. Suelta carne y glándulas de veneno. El pescado crudo cura a uno ya domesticado.",
+    ], facts=["Dieta: carnívoro", "Cadera: ~1 m", "Vida: 40, daño: 6", "Tame: escudo (duelo)", "Drop: glándula"],
+      preview=prev("dilophosaurus", ("baby", "teen", "adult", "alpha")))
 
     # ------------------------------------------------------------------ VIDA Y CRIANZA
     E("growth", "life", 1, "Etapas de crecimiento", "Growth stages", [
@@ -207,13 +205,22 @@ def run():
         "La cría hereda la genética: nivel (promedio de los padres), colores y una pequeña opción de alfa.",
     ], facts=["Hambre >= 70%", "1 huevo por puesta", "La madre protege"])
 
+    E("identify", "life", 0, "Reconocer a tus criaturas", "Telling creatures apart", [
+        "Sobre cada criatura (a menos de 16 bloques, o mirándola hasta 32) verás su ficha: SEXO, nombre, nivel, vida y ETAPA.",
+        "SEXO: el símbolo azul \u2642 es un macho y el rosa \u2640 es una hembra. Sirve para emparejarlos: hace falta un macho y una hembra.",
+        "ETAPA: entre corchetes, en verde [Cría], en amarillo [Adolescente] y en gris [Adulto]. Solo los adultos se reproducen.",
+        "Un ALFA lleva además la palabra Alfa en dorado. Los machos y las hembras también se distinguen por su aspecto "
+        "(color de la cresta y la garganta, tamaño: las hembras de T. rex son más grandes).",
+    ], facts=["\u2642 azul = macho", "\u2640 rosa = hembra", "Verde: cría", "Amarillo: adolescente", "Gris: adulto"],
+      preview=prev("velociraptor", ("baby", "teen", "adult")), since="0.3.1")
+
     E("hunger", "life", 6, "Hambre y alimentación", "Hunger and feeding", [
         "Toda criatura tiene hambre. Baja con el tiempo; si llega a cero se debilita (sin llegar a morir de "
         "hambre, queda en 2 de vida) y deja de crecer. Con buen alimento se cura sola.",
         "Los herbívoros pastan: buscan césped, se acercan, bajan la cabeza (verás la animación) y comen; el bloque "
         "se convierte en tierra.",
-        "Los carnívoros cazan cuando tienen hambre y se comen el cadáver de lo que abaten: no dejan el botín "
-        "tirado, lo comen y dejan huesos y restos.",
+        "Los carnívoros cazan cuando tienen hambre y se comen el cuerpo de lo que abaten (lo ves tendido en el "
+        "suelo): no dejan el botín tirado, lo comen y dejan huesos y restos.",
         "Puedes alimentar a tus criaturas domesticadas con su comida para curarlas y saciarlas.",
     ], facts=["Pastan / cazan", "Comen el cadáver"])
 
@@ -225,7 +232,8 @@ def run():
         "No lo ataques: cada golpe te quita confianza (-20%), y la confianza se pierde sola si lo dejas.",
         "Una vez domesticada: te sigue, defiende al dueño, se sienta o se levanta con clic derecho con la mano "
         "vacía, y se alimenta y cura con su comida. Sus crías nacen domesticadas.",
-    ], facts=["Dodo: comida", "Raptor: sigilo", "Dilo: gorguera + pescado", "T. rex: sedación"], since="0.4.0")
+        "Tus mascotas nunca se atacan entre sí: aunque golpees a una por error, las demás no la tratan como enemiga.",
+    ], facts=["Dodo: comida", "Raptor: sigilo", "Dilo: duelo", "T. rex: sedación"])
 
     E("taming_dodo", "taming", 2, "Domesticar un dodo", "Taming a dodo", [
         "Método: COMIDA. Dale semillas (trigo, remolacha, melón o calabaza) o bayas dulces con clic derecho.",
@@ -249,14 +257,14 @@ def run():
     ], preview=prev("tyrannosaurus", ("adult",)), facts=["Carne sedante", "+ carne cocinada", "10 comidas (nivel 1)"])
 
     E("taming_dilo", "taming", 5, "Domesticar un dilophosaurus", "Taming a dilophosaurus", [
-        "Método: EXHIBICIÓN DE GORGUERA. Acércate agachado (Shift) y ofrece pescado crudo (bacalao, salmón "
-        "o pez tropical) con clic derecho. Debes seguir agachado en cada ofrecimiento.",
-        "Cada ofrecimiento aceptado hace que despliegue la gorguera y emita su sonido característico. Espera "
-        "10 segundos entre pescados; a nivel 1 necesita 4 ofrecimientos. Las criaturas de nivel alto y los alfas "
-        "pueden necesitar más.",
-        "Si te acercas de pie, se pone en guardia y pierdes un poco de confianza. Sus escupitajos ciegan y "
-        "ralentizan: no lo provoques.",
-    ], preview=prev("dilophosaurus", ("adult",)), facts=["Pescado crudo", "Agachado + gorguera", "10 s entre ofrecimientos", "4 pescados (nivel 1)"], since="0.4.0")
+        "Método: DUELO DE VALENTÍA. No acepta comida: solo respeta a quien le planta cara.",
+        "Equípate un ESCUDO y acércate hasta que te ataque. Cuando escupa veneno, mantén el escudo LEVANTADO "
+        "(botón derecho) mirando hacia él: cada escupitajo bloqueado le demuestra tu valor (+25%, ves el respeto "
+        "en la barra de acción). Con 4 bloqueos a nivel 1 es tuyo; sube con el nivel y se duplica en los alfas.",
+        "Contra un jugador salvaje escupe cada 5 segundos, así que el duelo dura ~20 s. Sin escudo, el veneno te "
+        "ralentiza y ciega, y su mordisco duele: ve preparado.",
+        "Una vez domesticado, el pescado crudo (bacalao, salmón o pez tropical) sirve para curarlo.",
+    ], preview=prev("dilophosaurus", ("adult",)), facts=["Escudo levantado", "Bloquea sus escupitajos", "4 bloqueos (nivel 1)"])
 
     E("sedation", "taming", 6, "Sedación y carne sedante", "Sedation and sedative meat", [
         "CARNE SEDANTE: carne de dinosaurio cruda + ojo de araña fermentado + bayas dulces (receta sin forma).",
@@ -281,10 +289,9 @@ def run():
         "La caza tiene dos fases: ACECHO (se acerca despacio mirando) y CARGA (sprint y mordisco). En manada, el "
         "primero avisa a los demás con una llamada y cada uno rodea a la presa desde un lado.",
         "Si el depredador baja del 25% de vida, abandona la lucha y huye.",
-        "Después de abatir a la presa, va a comérsela con animación de comer y deja huesos y restos. Tras terminar "
-        "la animación de muerte, aparece el cuerpo de la misma criatura con su modelo y textura; se retira al "
-        "terminar de comer o tras un tiempo.",
-    ], facts=["Solo con hambre", "Acecho > carga"], since="0.4.0")
+        "Al abatir a la presa, esta cae al suelo con su animación de muerte y queda TENDIDA: el depredador va a "
+        "comérsela con animación de comer y verás cómo el cuerpo se va consumiendo hasta que deja huesos y restos.",
+    ], facts=["Solo con hambre", "Acecho > carga"])
 
     E("sleep_noise", "behavior", 3, "Sueño y ruidos", "Sleep and noise", [
         "De noche las criaturas se acuestan poco a poco (verás la postura de dormir). Se despiertan al "
@@ -299,8 +306,8 @@ def run():
         "bola de veneno verde con una estela de partículas.",
         "Efecto del impacto: ralentización II durante 8 s, ceguera durante 5 s y 2 de daño. El del alfa: "
         "ralentización III 12 s, ceguera 8 s y 4 de daño. Recarga: 10 s (alfa 7 s).",
-        "Consejo: refúgiate tras un bloque; el veneno no atraviesa el terreno. Los dilophosaurus no se dañan "
-        "entre sí con él.",
+        "Consejo: refúgiate tras un bloque o levanta un ESCUDO: el escudo detiene el veneno (y es la forma de "
+        "domesticarlo). Los dilophosaurus no se dañan entre sí con él; el de un dueño nunca daña a su dueño ni a sus mascotas.",
     ], preview=prev("dilophosaurus", ("adult",)), facts=["Ralentización", "Ceguera", "Recarga: 10 s"])
 
     # ------------------------------------------------------------------ OBJETOS
@@ -333,6 +340,7 @@ def run():
         "dilophosaurus domesticado.",
         "Las hogueras aceleran la incubación en cualquier clima y los hornos encendidos también.",
         "Lleva comida: alimentar a una criatura domesticada la cura.",
+        "Un escudo es tu mejor amigo frente al dilophosaurus: bloquea su veneno y te sirve para domesticarlo.",
         "Evita luchar cerca de un T. rex: el ruido lo atrae.",
     ])
 
@@ -345,18 +353,24 @@ def run():
     ])
 
     # ------------------------------------------------------------------ NOVEDADES
+    E("news_031", "news", 0, "Novedades 0.3.1", "What's new in 0.3.1", [
+        "ARREGLADO: tus mascotas ya no se atacan entre sí. Antes, si golpeabas por error a una, las demás creían que debían "
+        "defender a su dueño y la atacaban.",
+        "NUEVO: el dilophosaurus se domestica con un duelo de valentía: bloquea sus escupitajos con un escudo. Es mucho más rápido.",
+        "NUEVO: sexo (\u2642/\u2640) y etapa (Cría/Adolescente/Adulto) visibles sobre cada criatura.",
+        "NUEVO: las presas abatidas por un depredador caen con su animación de muerte y quedan tendidas; el cuerpo se ve y "
+        "se va consumiendo mientras el depredador come.",
+    ], facts=["Mascotas aliadas", "Duelo del dilo", "Sexo y etapa", "Cuerpos visibles"], since="0.3.1")
+
     E("news_030", "news", 1, "Novedades 0.3.0", "What's new in 0.3.0", [
         "NUEVO: el Dilophosaurus, con gorguera, crestas y veneno que ralentiza y ciega.",
-        "La Guía del Explorador reúne las páginas de cada criatura, crianza, domesticación, comportamiento y recursos. "
-        "Consulta Novedades para ver los cambios de la versión instalada.",
+        "NUEVO: Guía del Explorador (este libro), que se entrega al entrar por primera vez a un mundo.",
+        "NUEVO: modelos rediseñados con cuello en S, colas largas y plumas; etapa de adolescente con "
+        "proporciones propias.",
+        "NUEVO: alfas con púas, cuernos y brillo propio; sonidos nuevos más naturales y distintos para cada etapa.",
+        "NUEVO: nidos de barro y montículos, huevos de cuatro especies, nidos salvajes, cuidado parental e "
+        "incubación con efectos.",
     ], facts=["Dilophosaurus", "Libro-guía", "Adolescentes", "Nidos y alfas"])
-
-    E("news_040", "news", 2, "Novedades 0.4.0", "What's new in 0.4.0", [
-        "MEJORA: los dinosaurios domesticados ya no se consideran enemigos entre sí y no deben atacarse por accidente.",
-        "MEJORA: el Dilophosaurus acepta pescado mientras te acercas agachado; cada ofrecimiento provoca una exhibición de su gorguera.",
-        "MEJORA: el nombre de cada dinosaurio muestra el símbolo de macho o hembra y su etapa: cría, juvenil o adulto.",
-        "MEJORA: cuando un carnívoro del mod abate una criatura, aparece el cuerpo de esa misma criatura mientras el depredador come.",
-    ], facts=["Aliados domesticados", "Domesticación con gorguera", "Sexo y etapa en el nombre", "Cadáveres visibles"], since="0.4.0")
 
 
 README = """GUIA DEL EXPLORADOR - COMO AÑADIR PAGINAS EN FUTURAS VERSIONES

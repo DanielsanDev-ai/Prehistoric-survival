@@ -2,34 +2,34 @@
   "id": "taming_dilo",
   "section": "taming",
   "order": 5,
-  "since": "0.4.0",
+  "since": "0.3.0",
   "title": {
     "es": "Domesticar un dilophosaurus",
     "en": "Taming a dilophosaurus"
   },
   "facts": [
     {
-      "es": "Pescado crudo"
+      "es": "Escudo levantado"
     },
     {
-      "es": "Agachado + gorguera"
+      "es": "Bloquea sus escupitajos"
     },
     {
-      "es": "10 s entre ofrecimientos"
-    },
-    {
-      "es": "4 pescados (nivel 1)"
+      "es": "4 bloqueos (nivel 1)"
     }
   ],
   "text": [
     {
-      "es": "Método: EXHIBICIÓN DE GORGUERA. Acércate agachado (Shift) y ofrece pescado crudo (bacalao, salmón o pez tropical) con clic derecho. Debes seguir agachado en cada ofrecimiento."
+      "es": "Método: DUELO DE VALENTÍA. No acepta comida: solo respeta a quien le planta cara."
     },
     {
-      "es": "Cada ofrecimiento aceptado hace que despliegue la gorguera y emita su sonido característico. Espera 10 segundos entre pescados; a nivel 1 necesita 4 ofrecimientos. Las criaturas de nivel alto y los alfas pueden necesitar más."
+      "es": "Equípate un ESCUDO y acércate hasta que te ataque. Cuando escupa veneno, mantén el escudo LEVANTADO (botón derecho) mirando hacia él: cada escupitajo bloqueado le demuestra tu valor (+25%, ves el respeto en la barra de acción). Con 4 bloqueos a nivel 1 es tuyo; sube con el nivel y se duplica en los alfas."
     },
     {
-      "es": "Si te acercas de pie, se pone en guardia y pierdes un poco de confianza. Sus escupitajos ciegan y ralentizan: no lo provoques."
+      "es": "Contra un jugador salvaje escupe cada 5 segundos, así que el duelo dura ~20 s. Sin escudo, el veneno te ralentiza y ciega, y su mordisco duele: ve preparado."
+    },
+    {
+      "es": "Una vez domesticado, el pescado crudo (bacalao, salmón o pez tropical) sirve para curarlo."
     }
   ],
   "preview": {

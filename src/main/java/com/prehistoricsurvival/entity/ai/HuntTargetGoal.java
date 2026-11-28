@@ -18,21 +18,13 @@ public class HuntTargetGoal extends NearestAttackableTargetGoal<LivingEntity> {
     public HuntTargetGoal(PrehistoricEntity hunter, TagKey<EntityType<?>> preyTag) {
         super(hunter, LivingEntity.class, 10, true, false,
                 e -> e.getType().is(preyTag) && !(e instanceof TamableAnimal pet && pet.isTame())
-                        && !(e instanceof PrehistoricEntity prehistoric && prehistoric.isCarcassEntity())
-                        && hunter.canAttack(e)
                         && (hunter.isAdult() || e.getMaxHealth() <= 12.0f));   // los jovenes solo cazan presas pequenas
         this.hunter = hunter;
     }
 
     @Override
     public boolean canUse() {
-        return !hunter.isCarcassEntity() && !hunter.hasCarcass()
-                && hunter.getHunger() < 60 && hunter.getAction() == EntityAction.NONE && !hunter.isTame()
+        return hunter.getHunger() < 60 && hunter.getAction() == EntityAction.NONE && !hunter.isTame()
                 && !hunter.isBaby() && hunter.getHealth() >= hunter.getMaxHealth() * 0.5f && super.canUse();
-    }
-
-    @Override
-    public boolean canContinueToUse() {
-        return !hunter.isCarcassEntity() && !hunter.hasCarcass() && super.canContinueToUse();
     }
 }
