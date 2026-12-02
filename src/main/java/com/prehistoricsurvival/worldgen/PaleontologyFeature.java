@@ -124,7 +124,7 @@ public class PaleontologyFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     private boolean placeCave(WorldGenLevel level, BlockPos origin, RandomSource random) {
-        if (!isStone(level.getBlockState(origin))) return false;
+        if (!isStoneBlock(level.getBlockState(origin))) return false;
         int radius = 4 + random.nextInt(3);
         int carved = 0;
         for (int x = -radius; x <= radius; x++) {
@@ -138,11 +138,11 @@ public class PaleontologyFeature extends Feature<NoneFeatureConfiguration> {
                     double sideDistance = ((x - radius / 2.0) * (x - radius / 2.0)) / 7.0
                             + (y * y) / 7.0 + (z * z) / 8.0;
                     boolean sideRoom = sideDistance <= 1.0;
-                    if ((mainRoom || sideRoom) && isStone(level.getBlockState(p))) {
+                    if ((mainRoom || sideRoom) && isStoneBlock(level.getBlockState(p))) {
                         level.setBlock(p, Blocks.CAVE_AIR.defaultBlockState(), 2);
                         carved++;
                     } else if ((distance > 0.76 && distance < 1.35 || sideDistance > 0.78 && sideDistance < 1.3)
-                            && isStone(level.getBlockState(p)) && random.nextFloat() < 0.28f) {
+                            && isStoneBlock(level.getBlockState(p)) && random.nextFloat() < 0.28f) {
                         // Los depósitos quedan incrustados en la pared, no flotando en el aire.
                         level.setBlock(p, ModBlocks.FOSSIL_DEPOSIT.get().defaultBlockState(), 2);
                     }
@@ -173,7 +173,7 @@ public class PaleontologyFeature extends Feature<NoneFeatureConfiguration> {
                 || state.is(Blocks.SAND) || state.is(Blocks.GRAVEL);
     }
 
-    private static boolean isStone(BlockState state) {
+    private static boolean isStoneBlock(BlockState state) {
         return state.is(Blocks.STONE) || state.is(Blocks.DEEPSLATE) || state.is(Blocks.ANDESITE)
                 || state.is(Blocks.DIORITE) || state.is(Blocks.GRANITE) || state.is(Blocks.TUFF)
                 || state.is(Blocks.CALCITE);
