@@ -15,7 +15,7 @@ import generate_assets as g
 
 GUIDE = os.path.join(g.ASSETS, "guide")
 ENTRIES = os.path.join(GUIDE, "entries")
-VERSION = "0.3.1"
+VERSION = "0.4.0"
 
 SECTIONS = [
     ("intro", 1, "Bienvenida", "Welcome"),
@@ -75,7 +75,7 @@ def run():
         "teclas del teclado) pasas las páginas de cada entrada.",
         "El libro crece con el mod: cada versión añade páginas nuevas, marcadas con NUEVO mientras estés en esa "
         "versión. Si lo pierdes, se fabrica con un libro y un cuero.",
-    ], facts=["Versión: 0.3.1", "Criaturas: 4", "Secciones: 8"])
+    ], facts=["Versión: 0.4.0", "Criaturas: 5", "Secciones: 8"])
 
     E("how_to_read", "intro", 2, "Cómo usar este libro", "How to use this book", [
         "Cada criatura tiene una ficha con su modelo 3D real: se mueve con tu ratón. Las que muestran varias "
@@ -353,7 +353,7 @@ def run():
     ])
 
     # ------------------------------------------------------------------ NOVEDADES
-    E("news_031", "news", 0, "Novedades 0.3.1", "What's new in 0.3.1", [
+    E("news_031", "news", 1, "Novedades 0.3.1", "What's new in 0.3.1", [
         "ARREGLADO: tus mascotas ya no se atacan entre sí. Antes, si golpeabas por error a una, las demás creían que debían "
         "defender a su dueño y la atacaban.",
         "NUEVO: el dilophosaurus se domestica con un duelo de valentía: bloquea sus escupitajos con un escudo. Es mucho más rápido.",
@@ -362,7 +362,7 @@ def run():
         "se va consumiendo mientras el depredador come.",
     ], facts=["Mascotas aliadas", "Duelo del dilo", "Sexo y etapa", "Cuerpos visibles"], since="0.3.1")
 
-    E("news_030", "news", 1, "Novedades 0.3.0", "What's new in 0.3.0", [
+    E("news_030", "news", 2, "Novedades 0.3.0", "What's new in 0.3.0", [
         "NUEVO: el Dilophosaurus, con gorguera, crestas y veneno que ralentiza y ciega.",
         "NUEVO: Guía del Explorador (este libro), que se entrega al entrar por primera vez a un mundo.",
         "NUEVO: modelos rediseñados con cuello en S, colas largas y plumas; etapa de adolescente con "
@@ -371,6 +371,42 @@ def run():
         "NUEVO: nidos de barro y montículos, huevos de cuatro especies, nidos salvajes, cuidado parental e "
         "incubación con efectos.",
     ], facts=["Dilophosaurus", "Libro-guía", "Adolescentes", "Nidos y alfas"])
+
+
+    # ------------------------------------------------------------------ PALEONTOLOGIA 0.4.0
+    E("triceratops", "creatures", 5, "Triceratops", "Triceratops", [
+        "Gran herbivoro cuadrupedo con una gola osea, dos cuernos sobre los ojos y un cuerno nasal. Es robusto y "
+        "puede defenderse con embestidas cuando lo atacan.",
+        "Vive solo o en pequenos grupos en llanuras, bosques y sabanas. Pasta vegetacion y los adultos pueden "
+        "responder cuando una cria o un miembro del grupo es atacado. Si invades su espacio, primero ruge para "
+        "advertirte y ataca solo si insistes.",
+        "Como domesticarlo: ofrece trigo, zanahorias, manzanas, remolachas o rodajas de melon. Necesita varias "
+        "comidas para confiar en ti.",
+        "Las hembras ponen huevos en nidos y las crias siguen a sus padres. El Triceratops tiene etapas de cria, "
+        "juvenil y adulto.",
+    ], facts=["Dieta: herbivoro", "Vida: 110", "Domesticacion: vegetales", "Grupo: pequenos grupos"],
+      preview=prev("triceratops", ("baby", "teen", "adult", "alpha")), since="0.4.0")
+
+    E("paleontology", "items", 4, "Paleontologia", "Paleontology", [
+        "Los depositos fosiles aparecen bajo tierra y en yacimientos de excavacion. Busca bloques con restos "
+        "claros y usa un pincel o una herramienta paleontologica para extraer muestras.",
+        "Los depositos pueden entregar fosiles sin identificar. Llevaselos a la mesa para convertirlos en craneos, "
+        "vertebras, costillas, dientes o huesos de extremidades.",
+        "Lleva las muestras a una mesa paleontologica. Haz clic derecho con un fosil en la mano para registrarlo "
+        "en tu coleccion personal. Con la mano vacia puedes consultar cuantos tipos has registrado.",
+        "Reune un craneo, una vertebra, una costilla, un diente y un hueso de extremidad para fabricar un "
+        "esqueleto de Triceratops. Puedes colocarlo como exhibicion.",
+        "Explora los yacimientos, los campamentos abandonados y las camaras fosiles subterraneas para encontrar "
+        "nuevos depositos y herramientas.",
+    ], facts=["Excavacion", "Coleccion", "Investigacion", "Esqueletos"], since="0.4.0")
+
+    E("news_040", "news", 0, "Novedades 0.4.0", "What's new in 0.4.0", [
+        "NUEVO: Triceratops herbivoro con modelo propio, tres etapas de crecimiento, manadas, defensa y domesticacion.",
+        "NUEVO: yacimientos paleontologicos, campamentos abandonados y camaras fosiles subterraneas.",
+        "NUEVO: herramientas, depositos, muestras y mesa de investigacion paleontologica.",
+        "NUEVO: coleccion de muestras y receta para reconstruir y exhibir un esqueleto de Triceratops.",
+        "NUEVO: huevo de Triceratops integrado en el sistema existente de incubacion, eclosion y crianza.",
+    ], facts=["Triceratops", "3 estructuras", "Fosiles", "Esqueleto"], since="0.4.0")
 
 
 README = """GUIA DEL EXPLORADOR - COMO AÑADIR PAGINAS EN FUTURAS VERSIONES

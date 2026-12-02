@@ -391,8 +391,79 @@ def dilo():
     write_ogg(d, "frill1", mix(track, hiss(0.7, 3000, 9000, r, 0.05, 0.3, 0.35)))
 
 
+
+# =========================================================================== TRICERATOPS
+# Voz propia de gran herbivoro: bramidos nasales graves, resoplidos y pisadas pesadas.
+# Sonidos originales sintetizados; no son grabaciones ni imitaciones de una franquicia.
+def triceratops():
+    d = os.path.join(g.ASSETS, "sounds", "triceratops")
+    # Bramidos de llamada: formantes graves con un segundo componente nasal para dar cuerpo.
+    for i, (start, mid, end, dur) in enumerate(((118, 82, 132, 1.25), (142, 96, 115, 0.95), (96, 74, 108, 0.72)), 1):
+        r = rg(710 + i)
+        f = keys(start, mid, end)
+        low = voice(dur, f, [V["low"], V["roar"]], r, vmix=keys(0.1, 0.65, 0.35),
+                    jitter=0.025, sub=0.42, breath=0.16, rasp=0.13, trem=(5.2, 0.08),
+                    attack=0.08, release=0.28, drive=1.55, rt=0.48, wet=0.18)
+        snort = hiss(0.22, 420, 1800, r, attack=0.01, release=0.13, peak=0.25)
+        write_ogg(d, f"ambient{i}", seq(low, snort, gap=0.035), peak=0.78)
+    # Alfa: más grave y prolongado, pero sigue siendo un animal y no un rugido fantástico.
+    for i in (1, 2):
+        r = rg(720 + i)
+        roar = voice(1.55 + 0.12 * i, keys(82, 58, 96, 70), [V["low"], V["roar"]], r,
+                     vmix=keys(0.0, 0.55, 1.0), jitter=0.022, sub=0.65, breath=0.18,
+                     rasp=0.16, trem=(4.4, 0.1), pitch=0.72, drive=1.7, rt=1.0, wet=0.28, detune=0.012, release=0.55)
+        write_ogg(d, f"ambient_alpha{i}", roar, peak=0.82)
+    # Advertencia: dos pulsos nasales y una exhalacion de aire.
+    for i, base in ((1, 112), (2, 126)):
+        r = rg(730 + i)
+        call = voice(0.72, keys(base, base * 0.72, base * 1.22), [V["low"], V["nasal"]], r,
+                     vmix=keys(0.0, 0.8), jitter=0.03, sub=0.3, breath=0.2,
+                     rasp=0.12, attack=0.03, release=0.22, drive=1.5)
+        air = hiss(0.32, 300, 1600, r, attack=0.02, release=0.22, peak=0.32)
+        write_ogg(d, f"warn{i}", mix(call, np.concatenate([np.zeros(int(.2*SR)), air]) * .55), peak=.78)
+    r = rg(735)
+    write_ogg(d, "warn_alpha1", voice(1.05, keys(72, 52, 88), [V["low"], V["roar"]], r,
+        vmix=keys(0.1, .8), jitter=.025, sub=.7, breath=.2, rasp=.18,
+        pitch=0.72, drive=1.8, rt=1.0, wet=0.28, detune=0.012, release=.4), peak=.82)
+    # Embestida/ataque: resoplido explosivo y un bramido corto.
+    for i, base in ((1, 150), (2, 175)):
+        r = rg(740 + i)
+        breath = hiss(.26, 500, 2600, r, .01, .16, .55)
+        grunt = voice(.48, keys(base, base * .68, base * 1.3), [V["roar"]], r,
+                      jitter=.035, sub=.3, breath=.16, rasp=.2, drive=1.8, release=.18)
+        write_ogg(d, f"attack{i}", mix(breath, np.concatenate([np.zeros(int(.04*SR)), grunt]) * .8), peak=.82)
+    write_ogg(d, "attack_alpha1", voice(.68, keys(100, 62, 125), [V["low"], V["roar"]], rg(745),
+        vmix=keys(0,.8), jitter=.03, sub=.65, breath=.2, rasp=.2,
+        pitch=0.72, drive=1.8, rt=1.0, wet=0.28, detune=0.012, release=.28), peak=.84)
+    # Daño y muerte: vocalizacion breve y descendente.
+    for i, base in ((1, 185), (2, 205)):
+        write_ogg(d, f"hurt{i}", voice(.38, keys(base, base*.65), [V["nasal"], V["low"]], rg(750+i),
+            jitter=.035, sub=.18, breath=.16, rasp=.14, release=.13, drive=1.45), peak=.72)
+    write_ogg(d, "hurt_alpha1", voice(.55, keys(128, 70), [V["low"]], rg(753), jitter=.03,
+        sub=.5, breath=.2, rasp=.16, pitch=0.72, drive=1.8, rt=1.0, wet=0.28, detune=0.012, release=.25), peak=.78)
+    write_ogg(d, "death1", voice(1.35, keys(138, 92, 48), [V["low"], V["roar"]], rg(754),
+        vmix=keys(0,.75), jitter=.03, sub=.55, breath=.18, rasp=.17,
+        attack=.06, release=.65, drive=1.6, rt=.6, wet=.2), peak=.8)
+    write_ogg(d, "death_alpha1", voice(1.8, keys(95, 52, 36), [V["low"], V["roar"]], rg(755),
+        vmix=keys(0,.85), jitter=.03, sub=.75, breath=.2, rasp=.18,
+        pitch=0.72, drive=1.8, rt=1.0, wet=0.28, detune=0.012, release=.9), peak=.82)
+    # Pisadas de cuadrupedo pesado: golpe grave + grava y un segundo contacto corto.
+    for i, shift in ((1, 0), (2, .018)):
+        r = rg(760+i)
+        foot = thump(r, 78-shift*300, 42, dur=.22, decay=18, peak=.75, grit=.75)
+        grit = click_burst(.09, 500, 2400, r, decay=45, peak=.22)
+        write_ogg(d, f"step{i}", mix(foot, np.concatenate([np.zeros(int(.035*SR)), grit])*.45), peak=.72)
+    # Polluelos: silbidos cortos, nasales y no demasiado agudos.
+    for i, base in ((1, 1050), (2, 1180)):
+        r = rg(770+i)
+        chirps = [voice(.11, keys(base, base*1.18, base*.94), [V["peep_low"], V["nasal"]], r,
+                        vmix=keys(0,.7), jitter=.025, breath=.05, attack=.005, release=.035, drive=1.1) for _ in range(3)]
+        write_ogg(d, f"chick{i}", seq(*chirps, gap=.075), peak=.58)
+
+
 def run():
     dodo()
     raptor()
     rex()
     dilo()
+    triceratops()

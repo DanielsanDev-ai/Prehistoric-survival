@@ -39,7 +39,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class DinoEggBlock extends BaseEntityBlock {
     public static final IntegerProperty HATCH = IntegerProperty.create("hatch", 0, 2);
-    public static final IntegerProperty KIND = IntegerProperty.create("kind", 0, 3);
+    public static final IntegerProperty KIND = IntegerProperty.create("kind", 0, 4);
     public static final BooleanProperty NESTED = BooleanProperty.create("nested");
 
     private static final VoxelShape SHAPE = Block.box(3.0, 0.0, 3.0, 13.0, 13.0, 13.0);
@@ -48,19 +48,20 @@ public class DinoEggBlock extends BaseEntityBlock {
     /** Especie por defecto de cada aspecto (para huevos sin datos, p. ej. los de /setblock). */
     public static final String[] KIND_SPECIES = {
             "prehistoricsurvival:dodo", "prehistoricsurvival:velociraptor",
-            "prehistoricsurvival:tyrannosaurus", "prehistoricsurvival:dilophosaurus"};
-    public static final int[] KIND_INCUBATION = {9000, 12000, 18000, 12000};
+            "prehistoricsurvival:tyrannosaurus", "prehistoricsurvival:dilophosaurus", "prehistoricsurvival:triceratops"};
+    public static final int[] KIND_INCUBATION = {9000, 12000, 18000, 12000, 15000};
 
     public DinoEggBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(HATCH, 0).setValue(KIND, 0).setValue(NESTED, false));
     }
 
-    /** 0 = dodo, 1 = velociraptor, 2 = tyrannosaurus, 3 = dilophosaurus. */
+    /** 0 = dodo, 1 = velociraptor, 2 = tyrannosaurus, 3 = dilophosaurus, 4 = triceratops. */
     public static int kindOf(String speciesId) {
         if (speciesId.endsWith("velociraptor")) return 1;
         if (speciesId.endsWith("tyrannosaurus")) return 2;
         if (speciesId.endsWith("dilophosaurus")) return 3;
+        if (speciesId.endsWith("triceratops")) return 4;
         return 0;
     }
 

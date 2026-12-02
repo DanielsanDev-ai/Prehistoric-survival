@@ -1,0 +1,70 @@
+{
+  "pools": [
+    {
+      "rolls": {
+        "min": 2.0,
+        "max": 5.0
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "prehistoricsurvival:fossil_brush",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prehistoricsurvival:paleontology_tool",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prehistoricsurvival:fossil_fragment",
+          "weight": 15,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1.0,
+                "max": 4.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prehistoricsurvival:fossil_vertebra",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prehistoricsurvival:fossil_rib",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prehistoricsurvival:fossil_limb_bone",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1.0,
+                "max": 3.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_ingot",
+          "weight": 3
+        }
+      ]
+    }
+  ]
+}

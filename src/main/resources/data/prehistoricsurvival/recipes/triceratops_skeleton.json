@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "RVT",
+    " L "
+  ],
+  "key": {
+    "S": {
+      "item": "prehistoricsurvival:fossil_skull"
+    },
+    "R": {
+      "item": "prehistoricsurvival:fossil_rib"
+    },
+    "V": {
+      "item": "prehistoricsurvival:fossil_vertebra"
+    },
+    "T": {
+      "item": "prehistoricsurvival:fossil_tooth"
+    },
+    "L": {
+      "item": "prehistoricsurvival:fossil_limb_bone"
+    }
+  },
+  "result": {
+    "item": "prehistoricsurvival:triceratops_skeleton"
+  }
+}

@@ -159,6 +159,86 @@
       "prehistoricsurvival:dodo/step2"
     ]
   },
+  "entity.triceratops.ambient": {
+    "subtitle": "subtitles.prehistoricsurvival.entity.triceratops.ambient",
+    "sounds": [
+      "prehistoricsurvival:triceratops/ambient1",
+      "prehistoricsurvival:triceratops/ambient2",
+      "prehistoricsurvival:triceratops/ambient3"
+    ]
+  },
+  "entity.triceratops.ambient_alpha": {
+    "subtitle": "subtitles.prehistoricsurvival.entity.triceratops.ambient_alpha",
+    "sounds": [
+      "prehistoricsurvival:triceratops/ambient_alpha1",
+      "prehistoricsurvival:triceratops/ambient_alpha2"
+    ]
+  },
+  "entity.triceratops.attack": {
+    "subtitle": "subtitles.prehistoricsurvival.entity.triceratops.attack",
+    "sounds": [
+      "prehistoricsurvival:triceratops/attack1",
+      "prehistoricsurvival:triceratops/attack2"
+    ]
+  },
+  "entity.triceratops.attack_alpha": {
+    "subtitle": "subtitles.prehistoricsurvival.entity.triceratops.attack_alpha",
+    "sounds": [
+      "prehistoricsurvival:triceratops/attack_alpha1"
+    ]
+  },
+  "entity.triceratops.chick": {
+    "subtitle": "subtitles.prehistoricsurvival.entity.triceratops.chick",
+    "sounds": [
+      "prehistoricsurvival:triceratops/chick1",
+      "prehistoricsurvival:triceratops/chick2"
+    ]
+  },
+  "entity.triceratops.death": {
+    "subtitle": "subtitles.prehistoricsurvival.entity.triceratops.death",
+    "sounds": [
+      "prehistoricsurvival:triceratops/death1"
+    ]
+  },
+  "entity.triceratops.death_alpha": {
+    "subtitle": "subtitles.prehistoricsurvival.entity.triceratops.death_alpha",
+    "sounds": [
+      "prehistoricsurvival:triceratops/death_alpha1"
+    ]
+  },
+  "entity.triceratops.hurt": {
+    "subtitle": "subtitles.prehistoricsurvival.entity.triceratops.hurt",
+    "sounds": [
+      "prehistoricsurvival:triceratops/hurt1",
+      "prehistoricsurvival:triceratops/hurt2"
+    ]
+  },
+  "entity.triceratops.hurt_alpha": {
+    "subtitle": "subtitles.prehistoricsurvival.entity.triceratops.hurt_alpha",
+    "sounds": [
+      "prehistoricsurvival:triceratops/hurt_alpha1"
+    ]
+  },
+  "entity.triceratops.step": {
+    "subtitle": "subtitles.prehistoricsurvival.entity.triceratops.step",
+    "sounds": [
+      "prehistoricsurvival:triceratops/step1",
+      "prehistoricsurvival:triceratops/step2"
+    ]
+  },
+  "entity.triceratops.warn": {
+    "subtitle": "subtitles.prehistoricsurvival.entity.triceratops.warn",
+    "sounds": [
+      "prehistoricsurvival:triceratops/warn1",
+      "prehistoricsurvival:triceratops/warn2"
+    ]
+  },
+  "entity.triceratops.warn_alpha": {
+    "subtitle": "subtitles.prehistoricsurvival.entity.triceratops.warn_alpha",
+    "sounds": [
+      "prehistoricsurvival:triceratops/warn_alpha1"
+    ]
+  },
   "entity.tyrannosaurus.ambient": {
     "subtitle": "subtitles.prehistoricsurvival.entity.tyrannosaurus.ambient",
     "sounds": [

@@ -1,4 +1,32 @@
+# Registro de cambios
+
+## 0.4.0 — revisión de calidad
+- Rediseño del modelo del Triceratops: silueta más robusta, gola, pico, tres cuernos, patas y cola mejor definidos; etapas diferenciadas.
+- Nuevo atlas UV 128×128 y variantes de color rehechas para Triceratops, incluido alfa con marcas luminosas selectivas.
+- Iconos paleontológicos de 32×32 rehechos y texturas mejoradas para depósitos, mesa y esqueleto.
+- Mesa paleontológica con modelo 3D de mesa real; exhibición de esqueleto con piezas óseas más legibles.
+- Banco propio de 20 sonidos OGG sintetizados para Triceratops; ya no usa sonidos de Ravager o vaca.
+- Campamento paleontológico con tienda de lona, mesa, atril, barril, fogata, faroles y restos fósiles; yacimiento superficial ampliado.
+- Generadores de sonidos, subtítulos, botín y hábitat actualizados para conservar el Triceratops al regenerar recursos.
+
 # Changelog
+
+## 0.4.0
+Nuevo
+- **Triceratops**: herbívoro cuadrúpedo con modelo propio, cría/juvenil/adulto, variantes de color, alfa, manadas,
+  pastoreo, advertencia territorial, defensa, domesticación por vegetales y reproducción integrada con los huevos.
+- **Huevo de Triceratops**: quinto aspecto del bloque de huevos, con incubación, eclosión y genética compatibles con el sistema existente.
+- **Tres generadores naturales**: yacimientos superficiales, campamentos paleontológicos abandonados con barril de botín y
+  cámaras fósiles subterráneas.
+- **Paleontología**: depósitos excavables, pincel y herramienta, fósiles sin identificar, cinco partes anatómicas,
+  mesa de investigación con progreso persistente por jugador y receta para colocar un esqueleto de Triceratops.
+- **Libro-guía**: páginas nuevas para Triceratops, paleontología y novedades 0.4.0.
+
+Verificación
+- El validador estático del proyecto pasa sin errores.
+- La compilación Forge y las pruebas dentro del juego siguen pendientes de GitHub Actions y de una prueba real.
+- El esqueleto es un bloque decorativo; los fósiles son anatómicos genéricos y la mesa identifica partes, no especies.
+
 
 ## 0.3.1
 Arreglado

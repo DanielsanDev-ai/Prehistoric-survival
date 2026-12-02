@@ -64,7 +64,7 @@ for f in glob.glob(A + "/blockstates/*.json"):
             err(f"{os.path.basename(f)}: falta modelo {v['model']}")
 egg = load(A + "/blockstates/dino_egg.json")
 if egg:
-    for h, k, n in itertools.product(range(3), range(4), ("true", "false")):
+    for h, k, n in itertools.product(range(3), range(5), ("true", "false")):
         if f"hatch={h},kind={k},nested={n}" not in egg["variants"]:
             err(f"dino_egg: falta variante hatch={h},kind={k},nested={n}")
 
@@ -122,10 +122,17 @@ for k in set(re.findall(r'"(prehistoricsurvival\.[a-z_.0-9]+)"', alljava)):
     for c, L in lang.items():
         if k not in L:
             err(f"clave de idioma sin traducir ({c}): {k}")
+# Claves de mensajes de chat/GUI (el prefijo "message." queda fuera del patrón anterior).
+for k in set(re.findall(r'Component\.translatable\("([a-z0-9_.]+)"', alljava)):
+    if k.startswith("message.") or k.startswith("gui."):
+        for c, L in lang.items():
+            if k not in L:
+                err(f"mensaje sin traducir ({c}): {k}")
 
 # ---- 6) texturas de entidad
 for species, variants in (("dodo", ["brown", "grey", "sand"]), ("velociraptor", ["olive", "ember", "slate"]),
-                          ("tyrannosaurus", ["forest", "dusk", "ash"]), ("dilophosaurus", ["viridian", "amber", "teal"])):
+                          ("tyrannosaurus", ["forest", "dusk", "ash"]), ("dilophosaurus", ["viridian", "amber", "teal"]),
+                          ("triceratops", ["forest", "earth", "stone"])):
     names = [f"{species}_alpha", f"{species}_alpha_glow"] + [f"{species}_{v}_{g}" for v in variants for g in ("male", "female")]
     for n in names:
         if not os.path.exists(f"{A}/textures/entity/{species}/{n}.png"):

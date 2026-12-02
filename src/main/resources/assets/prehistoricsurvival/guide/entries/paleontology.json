@@ -1,0 +1,41 @@
+{
+  "id": "paleontology",
+  "section": "items",
+  "order": 4,
+  "since": "0.4.0",
+  "title": {
+    "es": "Paleontologia",
+    "en": "Paleontology"
+  },
+  "facts": [
+    {
+      "es": "Excavacion"
+    },
+    {
+      "es": "Coleccion"
+    },
+    {
+      "es": "Investigacion"
+    },
+    {
+      "es": "Esqueletos"
+    }
+  ],
+  "text": [
+    {
+      "es": "Los depositos fosiles aparecen bajo tierra y en yacimientos de excavacion. Busca bloques con restos claros y usa un pincel o una herramienta paleontologica para extraer muestras."
+    },
+    {
+      "es": "Los depositos pueden entregar fosiles sin identificar. Llevaselos a la mesa para convertirlos en craneos, vertebras, costillas, dientes o huesos de extremidades."
+    },
+    {
+      "es": "Lleva las muestras a una mesa paleontologica. Haz clic derecho con un fosil en la mano para registrarlo en tu coleccion personal. Con la mano vacia puedes consultar cuantos tipos has registrado."
+    },
+    {
+      "es": "Reune un craneo, una vertebra, una costilla, un diente y un hueso de extremidad para fabricar un esqueleto de Triceratops. Puedes colocarlo como exhibicion."
+    },
+    {
+      "es": "Explora los yacimientos, los campamentos abandonados y las camaras fosiles subterraneas para encontrar nuevos depositos y herramientas."
+    }
+  ]
+}

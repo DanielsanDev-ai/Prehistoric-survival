@@ -1,0 +1,49 @@
+{
+  "id": "triceratops",
+  "section": "creatures",
+  "order": 5,
+  "since": "0.4.0",
+  "title": {
+    "es": "Triceratops",
+    "en": "Triceratops"
+  },
+  "facts": [
+    {
+      "es": "Dieta: herbivoro"
+    },
+    {
+      "es": "Vida: 110"
+    },
+    {
+      "es": "Domesticacion: vegetales"
+    },
+    {
+      "es": "Grupo: pequenos grupos"
+    }
+  ],
+  "text": [
+    {
+      "es": "Gran herbivoro cuadrupedo con una gola osea, dos cuernos sobre los ojos y un cuerno nasal. Es robusto y puede defenderse con embestidas cuando lo atacan."
+    },
+    {
+      "es": "Vive solo o en pequenos grupos en llanuras, bosques y sabanas. Pasta vegetacion y los adultos pueden responder cuando una cria o un miembro del grupo es atacado. Si invades su espacio, primero ruge para advertirte y ataca solo si insistes."
+    },
+    {
+      "es": "Como domesticarlo: ofrece trigo, zanahorias, manzanas, remolachas o rodajas de melon. Necesita varias comidas para confiar en ti."
+    },
+    {
+      "es": "Las hembras ponen huevos en nidos y las crias siguen a sus padres. El Triceratops tiene etapas de cria, juvenil y adulto."
+    }
+  ],
+  "preview": {
+    "entity": "prehistoricsurvival:triceratops",
+    "stage": "baby",
+    "alpha": false,
+    "stages": [
+      "baby",
+      "teen",
+      "adult",
+      "alpha"
+    ]
+  }
+}

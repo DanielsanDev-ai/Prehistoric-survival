@@ -48,6 +48,8 @@ EGG = {
         [(4, 0, 4, 12, 3, 12), (3, 3, 3, 13, 9, 13), (4, 9, 4, 12, 12, 12), (5, 12, 5, 11, 13, 11)]),
     3: ((170, 200, 176), (70, 120, 84), "bands",
         [(5, 0, 5, 11, 2, 11), (4, 2, 4, 12, 7, 12), (5, 7, 5, 11, 9, 11), (6, 9, 6, 10, 10, 10)]),
+    4: ((194, 181, 145), (104, 119, 73), "blotch",
+        [(5, 0, 5, 11, 3, 11), (4, 3, 4, 12, 8, 12), (5, 8, 5, 11, 11, 11), (6, 11, 6, 10, 12, 10)]),
 }
 NEST_DROP = 4   # el huevo "anidado" se hunde 4 px en la cavidad del nido
 
@@ -100,7 +102,7 @@ def faces(texture, uv=None):
 
 def make_eggs():
     variants = {}
-    for kind in range(4):
+    for kind in range(5):
         for stage in range(3):
             egg_texture(kind, stage, random.Random(kind * 10 + stage)).save(
                 os.path.join(TEX_BLOCK, f"dino_egg_{kind}_{stage}.png"))
@@ -115,7 +117,8 @@ def make_eggs():
                 variants[f"hatch={stage},kind={kind},nested={'true' if nested else 'false'}"] = {
                     "model": f"prehistoricsurvival:block/{name}"}
     wj(os.path.join(STATES, "dino_egg.json"), {"variants": variants})
-    for kind, name in ((0, "dodo_egg"), (1, "velociraptor_egg"), (2, "tyrannosaurus_egg"), (3, "dilophosaurus_egg")):
+    for kind, name in ((0, "dodo_egg"), (1, "velociraptor_egg"), (2, "tyrannosaurus_egg"),
+                       (3, "dilophosaurus_egg"), (4, "triceratops_egg")):
         wj(os.path.join(MODELS_ITEM, name + ".json"),
            {"parent": f"prehistoricsurvival:block/dino_egg_{kind}_0_ground"})
 

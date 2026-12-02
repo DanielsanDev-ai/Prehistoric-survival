@@ -71,6 +71,24 @@
     },
     "hatch=2,kind=3,nested=true": {
       "model": "prehistoricsurvival:block/dino_egg_3_2_nested"
+    },
+    "hatch=0,kind=4,nested=false": {
+      "model": "prehistoricsurvival:block/dino_egg_4_0_ground"
+    },
+    "hatch=0,kind=4,nested=true": {
+      "model": "prehistoricsurvival:block/dino_egg_4_0_nested"
+    },
+    "hatch=1,kind=4,nested=false": {
+      "model": "prehistoricsurvival:block/dino_egg_4_1_ground"
+    },
+    "hatch=1,kind=4,nested=true": {
+      "model": "prehistoricsurvival:block/dino_egg_4_1_nested"
+    },
+    "hatch=2,kind=4,nested=false": {
+      "model": "prehistoricsurvival:block/dino_egg_4_2_ground"
+    },
+    "hatch=2,kind=4,nested=true": {
+      "model": "prehistoricsurvival:block/dino_egg_4_2_nested"
     }
   }
 }

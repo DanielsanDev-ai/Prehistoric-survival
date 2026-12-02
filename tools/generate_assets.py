@@ -296,6 +296,8 @@ def main():
     theropods.run()
     import blocks_items
     blocks_items.run()
+    import triceratops_assets
+    triceratops_assets.run()
     import voices
     voices.run()
     import guide_content

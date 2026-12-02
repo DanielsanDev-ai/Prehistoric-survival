@@ -1,7 +1,7 @@
 {
   "id": "news_040",
   "section": "news",
-  "order": 2,
+  "order": 0,
   "since": "0.4.0",
   "title": {
     "es": "Novedades 0.4.0",
@@ -9,30 +9,33 @@
   },
   "facts": [
     {
-      "es": "Aliados domesticados"
+      "es": "Triceratops"
     },
     {
-      "es": "Domesticación con gorguera"
+      "es": "3 estructuras"
     },
     {
-      "es": "Sexo y etapa en el nombre"
+      "es": "Fosiles"
     },
     {
-      "es": "Cadáveres visibles"
+      "es": "Esqueleto"
     }
   ],
   "text": [
     {
-      "es": "MEJORA: los dinosaurios domesticados ya no se consideran enemigos entre sí y no deben atacarse por accidente."
+      "es": "NUEVO: Triceratops herbivoro con modelo propio, tres etapas de crecimiento, manadas, defensa y domesticacion."
     },
     {
-      "es": "MEJORA: el Dilophosaurus acepta pescado mientras te acercas agachado; cada ofrecimiento provoca una exhibición de su gorguera."
+      "es": "NUEVO: yacimientos paleontologicos, campamentos abandonados y camaras fosiles subterraneas."
     },
     {
-      "es": "MEJORA: el nombre de cada dinosaurio muestra el símbolo de macho o hembra y su etapa: cría, juvenil o adulto."
+      "es": "NUEVO: herramientas, depositos, muestras y mesa de investigacion paleontologica."
     },
     {
-      "es": "MEJORA: cuando un carnívoro del mod abate una criatura, aparece el cuerpo de esa misma criatura mientras el depredador come."
+      "es": "NUEVO: coleccion de muestras y receta para reconstruir y exhibir un esqueleto de Triceratops."
+    },
+    {
+      "es": "NUEVO: huevo de Triceratops integrado en el sistema existente de incubacion, eclosion y crianza."
     }
   ]
 }

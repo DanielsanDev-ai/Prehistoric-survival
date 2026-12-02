@@ -1,17 +1,17 @@
-# Prehistoric Survival — v0.3.1
+# Prehistoric Survival — v0.4.0
 
 Minecraft Java **1.20.1** · Forge **47.3.0** · Java **17**
 
-> ⚠️ **Estado de compilación:** la v0.2.0 la compilaste tú y funciona. La v0.3.x está escrita pero **yo no he
-> podido compilarla** (no tengo los jars de Minecraft/Forge). Sí comprobé la sintaxis de los 53 archivos Java con
-> el compilador y revisé a mano la API nueva. Si GitHub Actions marca error, copia el texto y lo corrijo.
-> Detalles en `ESTADO.md`.
+> ⚠️ **Estado de compilación:** la v0.4.0 todavía no está compilada ni probada dentro del juego en este entorno.
+> Sí pasó `tools/check_project.py` sin errores (63 archivos Java, 160 JSON, 85 PNG y 82 OGG). Aquí no hay Gradle
+> ni los jars de Minecraft/Forge, así que la compilación real debe confirmarse con GitHub Actions. Haz copia de tus
+> mundos antes de probarla. Detalles y límites conocidos en `ESTADO.md`.
 
 ## Cómo obtener el .jar (igual que antes)
 1. Sube **toda la carpeta** a tu repositorio de GitHub, sustituyendo los archivos (incluida la carpeta oculta `.github`).
 2. Pestaña **Actions** → espera a que "Compilar mod" termine en verde.
-3. Descarga el artefacto **prehistoric-survival-jar** → dentro está `prehistoricsurvival-0.3.1.jar`.
-4. Cópialo a `mods` (quita antes el .jar de la v0.2.0). Tus mundos y criaturas de la v0.2.0 siguen funcionando.
+3. Descarga el artefacto **prehistoric-survival-jar** → dentro está `prehistoricsurvival-0.4.0.jar`.
+4. Cópialo a `mods` (quita antes el .jar de la v0.2.0). La actualización conserva los identificadores de las criaturas anteriores; aun así, haz copia de tus mundos antes de probarla.
 
 ## Guía de pruebas
 | Qué probar | Cómo |
@@ -29,6 +29,13 @@ Minecraft Java **1.20.1** · Forge **47.3.0** · Java **17**
 | **Nidos salvajes** | ~30% de las hembras adultas que aparecen nuevas traen un nido con huevo. ¡La madre lo vigila! |
 | **Incubación** | Solo en biomas cálidos o junto a hoguera/horno encendido; verás motas verdes, copos si hace frío y grietas. |
 | **Cuidado parental** | La cría sigue a su madre; ataca a una cría y la madre acude. Roba un huevo y la madre te ataca. |
+| **Triceratops** | En creativo usa su huevo generador; comprueba sus tres etapas, alimentación, domesticación, manadas, advertencia territorial y embestida defensiva. |
+| **Huevo de Triceratops** | Cría dos adultos, recoge el huevo y comprueba que incuba en el montículo y eclosiona con el sistema existente. |
+| **Yacimiento fósil** | Explora el mundo nuevo; usa pincel/herramienta paleontológica sobre depósitos y recoge las muestras. |
+| **Campamento abandonado** | Busca la tienda, mesa paleontológica y barril; abre el barril y comprueba su botín. |
+| **Cámara fósil** | Explora bajo tierra y comprueba que haya cámaras pequeñas con restos incrustados. |
+| **Investigación** | Usa un fósil sin identificar en la mesa, registra las cinco partes anatómicas y consulta el progreso con la mano vacía. |
+| **Esqueleto** | Reúne cráneo, vértebra, costilla, diente y hueso de extremidad; fabrica y coloca el esqueleto de Triceratops. |
 | **Sonidos** | Compara bebé / adolescente / adulto / alfa de cada especie; los T. rex tienen pisadas propias. |
 
 Consejo: en **creativo** los depredadores no te atacan.

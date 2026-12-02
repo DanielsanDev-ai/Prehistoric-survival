@@ -4,6 +4,7 @@ import com.prehistoricsurvival.entity.DilophosaurusEntity;
 import com.prehistoricsurvival.entity.DodoEntity;
 import com.prehistoricsurvival.entity.TyrannosaurusEntity;
 import com.prehistoricsurvival.entity.VelociraptorEntity;
+import com.prehistoricsurvival.entity.TriceratopsEntity;
 import com.prehistoricsurvival.registry.ModEntities;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.animal.Animal;
@@ -22,6 +23,7 @@ public final class ModEvents {
         event.put(ModEntities.VELOCIRAPTOR.get(), VelociraptorEntity.createAttributes().build());
         event.put(ModEntities.TYRANNOSAURUS.get(), TyrannosaurusEntity.createAttributes().build());
         event.put(ModEntities.DILOPHOSAURUS.get(), DilophosaurusEntity.createAttributes().build());
+        event.put(ModEntities.TRICERATOPS.get(), TriceratopsEntity.createAttributes().build());
     }
 
     @SubscribeEvent
@@ -33,6 +35,9 @@ public final class ModEvents {
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules,
                 SpawnPlacementRegisterEvent.Operation.OR);
         event.register(ModEntities.DILOPHOSAURUS.get(), SpawnPlacements.Type.ON_GROUND,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.OR);
+        event.register(ModEntities.TRICERATOPS.get(), SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules,
                 SpawnPlacementRegisterEvent.Operation.OR);
         event.register(ModEntities.TYRANNOSAURUS.get(), SpawnPlacements.Type.ON_GROUND,

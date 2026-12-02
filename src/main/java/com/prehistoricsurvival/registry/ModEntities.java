@@ -7,6 +7,7 @@ import com.prehistoricsurvival.entity.DodoEntity;
 import com.prehistoricsurvival.entity.VenomSpitEntity;
 import com.prehistoricsurvival.entity.TyrannosaurusEntity;
 import com.prehistoricsurvival.entity.VelociraptorEntity;
+import com.prehistoricsurvival.entity.TriceratopsEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.registries.DeferredRegister;
@@ -43,6 +44,13 @@ public final class ModEntities {
                     .sized(0.8f, 1.6f)
                     .clientTrackingRange(10)
                     .build("dilophosaurus"));
+
+    /** Triceratops adulto: gran herbivoro cuadrupedo. */
+    public static final RegistryObject<EntityType<TriceratopsEntity>> TRICERATOPS = ENTITIES.register("triceratops",
+            () -> EntityType.Builder.of(TriceratopsEntity::new, MobCategory.CREATURE)
+                    .sized(2.1f, 2.55f)
+                    .clientTrackingRange(12)
+                    .build("triceratops"));
 
     /** Proyectil de veneno del dilophosaurus. */
     public static final RegistryObject<EntityType<VenomSpitEntity>> VENOM_SPIT = ENTITIES.register("venom_spit",

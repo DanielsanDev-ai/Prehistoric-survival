@@ -1,7 +1,7 @@
 {
   "id": "news_030",
   "section": "news",
-  "order": 1,
+  "order": 2,
   "since": "0.3.0",
   "title": {
     "es": "Novedades 0.3.0",

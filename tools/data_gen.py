@@ -16,12 +16,12 @@ R = os.path.normpath(os.path.join(A, "..", ".."))                      # src/mai
 D = os.path.join(R, "data", "prehistoricsurvival")
 JAVA_REG = os.path.normpath(os.path.join(g.HERE, "..", "src", "main", "java", "com", "prehistoricsurvival", "registry"))
 
-SPECIES_PREFIX = {"dodo": "DODO", "velociraptor": "RAPTOR", "tyrannosaurus": "REX", "dilophosaurus": "DILO"}
+SPECIES_PREFIX = {"dodo": "DODO", "velociraptor": "RAPTOR", "tyrannosaurus": "REX", "dilophosaurus": "DILO", "triceratops": "TRIC"}
 NAMES = {
     "es": {"dodo": "El dodo", "velociraptor": "El velociraptor", "tyrannosaurus": "El T. rex",
-           "dilophosaurus": "El dilophosaurus"},
+           "dilophosaurus": "El dilophosaurus", "triceratops": "El Triceratops"},
     "en": {"dodo": "The dodo", "velociraptor": "The velociraptor", "tyrannosaurus": "The T. rex",
-           "dilophosaurus": "The dilophosaurus"},
+           "dilophosaurus": "The dilophosaurus", "triceratops": "The Triceratops"},
 }
 VERBS = {
     "es": {"ambient": "{n} vocaliza", "warn": "{n} advierte", "attack": "{n} ataca", "hurt": "{n} chilla de dolor",
@@ -89,6 +89,28 @@ LANG = {
         "entity.prehistoricsurvival.dilophosaurus": "Dilophosaurus",
         "entity.prehistoricsurvival.venom_spit": "Escupitajo de veneno",
         "entity.prehistoricsurvival.carcass": "Cadáver",
+        "entity.prehistoricsurvival.triceratops": "Triceratops",
+        "message.prehistoricsurvival.fossil_identified": "Has identificado una muestra: %s.",
+        "message.prehistoricsurvival.sample_registered": "Muestra registrada: %s (%s/5).",
+        "message.prehistoricsurvival.collection_complete": "¡Colección paleontológica completada!",
+        "message.prehistoricsurvival.research_status": "Colección paleontológica: %s/5 piezas.",
+        "block.prehistoricsurvival.fossil_deposit": "Depósito fósil",
+        "block.prehistoricsurvival.research_table": "Mesa paleontológica",
+        "block.prehistoricsurvival.triceratops_skeleton": "Esqueleto de Triceratops",
+        "item.prehistoricsurvival.fossil_deposit": "Depósito fósil",
+        "item.prehistoricsurvival.fossil_brush": "Pincel de excavación",
+        "item.prehistoricsurvival.paleontology_tool": "Herramienta paleontológica",
+        "item.prehistoricsurvival.fossil_fragment": "Fragmento fósil",
+        "item.prehistoricsurvival.fossil_skull": "Cráneo fósil",
+        "item.prehistoricsurvival.fossil_vertebra": "Vértebra fósil",
+        "item.prehistoricsurvival.fossil_rib": "Costilla fósil",
+        "item.prehistoricsurvival.fossil_tooth": "Diente fósil",
+        "item.prehistoricsurvival.fossil_limb_bone": "Hueso de extremidad fósil",
+        "item.prehistoricsurvival.unidentified_fossil": "Fósil sin identificar",
+        "item.prehistoricsurvival.research_table": "Mesa paleontológica",
+        "item.prehistoricsurvival.triceratops_skeleton": "Esqueleto reconstruido de Triceratops",
+        "item.prehistoricsurvival.triceratops_egg": "Huevo de Triceratops",
+        "item.prehistoricsurvival.triceratops_spawn_egg": "Huevo generador de Triceratops",
         "block.prehistoricsurvival.dino_egg": "Huevo de dinosaurio",
         "block.prehistoricsurvival.nest": "Nido de paja",
         "block.prehistoricsurvival.mud_nest": "Nido de barro",
@@ -146,6 +168,28 @@ LANG = {
         "entity.prehistoricsurvival.dilophosaurus": "Dilophosaurus",
         "entity.prehistoricsurvival.venom_spit": "Venom Spit",
         "entity.prehistoricsurvival.carcass": "Carcass",
+        "entity.prehistoricsurvival.triceratops": "Triceratops",
+        "message.prehistoricsurvival.fossil_identified": "You identified a sample: %s.",
+        "message.prehistoricsurvival.sample_registered": "Sample registered: %s (%s/5).",
+        "message.prehistoricsurvival.collection_complete": "Paleontology collection completed!",
+        "message.prehistoricsurvival.research_status": "Paleontology collection: %s/5 pieces.",
+        "block.prehistoricsurvival.fossil_deposit": "Fossil Deposit",
+        "block.prehistoricsurvival.research_table": "Paleontology Table",
+        "block.prehistoricsurvival.triceratops_skeleton": "Triceratops Skeleton",
+        "item.prehistoricsurvival.fossil_deposit": "Fossil Deposit",
+        "item.prehistoricsurvival.fossil_brush": "Excavation Brush",
+        "item.prehistoricsurvival.paleontology_tool": "Paleontology Tool",
+        "item.prehistoricsurvival.fossil_fragment": "Fossil Fragment",
+        "item.prehistoricsurvival.fossil_skull": "Fossil Skull",
+        "item.prehistoricsurvival.fossil_vertebra": "Fossil Vertebra",
+        "item.prehistoricsurvival.fossil_rib": "Fossil Rib",
+        "item.prehistoricsurvival.fossil_tooth": "Fossil Tooth",
+        "item.prehistoricsurvival.fossil_limb_bone": "Fossil Limb Bone",
+        "item.prehistoricsurvival.unidentified_fossil": "Unidentified Fossil",
+        "item.prehistoricsurvival.research_table": "Paleontology Table",
+        "item.prehistoricsurvival.triceratops_skeleton": "Reconstructed Triceratops Skeleton",
+        "item.prehistoricsurvival.triceratops_egg": "Triceratops Egg",
+        "item.prehistoricsurvival.triceratops_spawn_egg": "Triceratops Spawn Egg",
         "block.prehistoricsurvival.dino_egg": "Dinosaur Egg",
         "block.prehistoricsurvival.nest": "Straw Nest",
         "block.prehistoricsurvival.mud_nest": "Mud Nest",
@@ -227,6 +271,7 @@ def gamedata():
         "velociraptor": [pool(meat, 1, 3, True), pool("prehistoricsurvival:raptor_claw", 0, 2), pool("minecraft:leather", 0, 1)],
         "tyrannosaurus": [pool(meat, 4, 8, True, (1, 2)), pool("prehistoricsurvival:rex_tooth", 1, 3), pool("minecraft:leather", 2, 4, looting=(0, 2))],
         "dilophosaurus": [pool(meat, 1, 3, True), pool("prehistoricsurvival:venom_gland", 0, 2), pool("minecraft:leather", 0, 1)],
+        "triceratops": [pool(meat, 3, 6, True), pool("minecraft:bone", 2, 5), pool("minecraft:leather", 1, 3)],
     }
     for name, pools in loot.items():
         wj(os.path.join(D, "loot_tables", "entities", name + ".json"), {"type": "minecraft:entity", "pools": pools})
@@ -242,6 +287,7 @@ def gamedata():
                           "minecraft:plains"], 4, 2, 4),
         "tyrannosaurus": (["#minecraft:is_jungle", "minecraft:savanna", "minecraft:forest"], 1, 1, 1),
         "dilophosaurus": (["#minecraft:is_jungle", "minecraft:swamp", "minecraft:mangrove_swamp", "minecraft:forest"], 3, 1, 2),
+        "triceratops": (["minecraft:plains", "minecraft:sunflower_plains", "minecraft:forest", "minecraft:flower_forest", "minecraft:savanna", "minecraft:old_growth_birch_forest"], 3, 2, 4),
     }
     for name, (biomes, weight, lo, hi) in habitats.items():
         wj(os.path.join(D, "tags", "worldgen", "biome", f"{name}_habitat.json"), {"replace": False, "values": biomes})
@@ -262,7 +308,8 @@ def gamedata():
     wj(tags + "prey_large.json", {"replace": False, "values": [
         "prehistoricsurvival:dodo", "prehistoricsurvival:velociraptor", "prehistoricsurvival:dilophosaurus",
         "minecraft:cow", "minecraft:sheep", "minecraft:pig", "minecraft:horse", "minecraft:donkey",
-        "minecraft:llama", "minecraft:goat", "minecraft:chicken", "minecraft:rabbit"]})
+        "minecraft:llama", "minecraft:goat", "minecraft:chicken", "minecraft:rabbit",
+        "prehistoricsurvival:triceratops"]})
     wj(tags + "apex_predators.json", {"replace": False, "values": ["prehistoricsurvival:tyrannosaurus"]})
 
     def cook(kind, time, name):

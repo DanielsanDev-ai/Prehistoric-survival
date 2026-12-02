@@ -1,0 +1,54 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "prehistoricsurvival:unidentified_fossil",
+          "weight": 34
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prehistoricsurvival:fossil_fragment",
+          "weight": 40,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "min": 1.0,
+                "max": 3.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prehistoricsurvival:fossil_vertebra",
+          "weight": 18
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prehistoricsurvival:fossil_rib",
+          "weight": 16
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prehistoricsurvival:fossil_limb_bone",
+          "weight": 14
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prehistoricsurvival:fossil_tooth",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "prehistoricsurvival:fossil_skull",
+          "weight": 4
+        }
+      ]
+    }
+  ]
+}

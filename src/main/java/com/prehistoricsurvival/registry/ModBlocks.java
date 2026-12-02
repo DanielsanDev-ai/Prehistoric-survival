@@ -3,6 +3,7 @@ package com.prehistoricsurvival.registry;
 import com.prehistoricsurvival.PrehistoricSurvival;
 import com.prehistoricsurvival.block.DinoEggBlock;
 import com.prehistoricsurvival.block.NestBlock;
+import com.prehistoricsurvival.block.ResearchTableBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -18,6 +19,18 @@ public final class ModBlocks {
     public static final RegistryObject<Block> DINO_EGG = BLOCKS.register("dino_egg",
             () -> new DinoEggBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.SAND).strength(0.5f).sound(SoundType.METAL).noOcclusion()));
+
+    public static final RegistryObject<Block> FOSSIL_DEPOSIT = BLOCKS.register("fossil_deposit",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
+                    .strength(2.2f, 3.0f).sound(SoundType.GRAVEL)));
+
+    public static final RegistryObject<Block> RESEARCH_TABLE = BLOCKS.register("research_table",
+            () -> new ResearchTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                    .strength(2.5f).sound(SoundType.WOOD)));
+
+    public static final RegistryObject<Block> TRICERATOPS_SKELETON = BLOCKS.register("triceratops_skeleton",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.SAND)
+                    .strength(1.5f).sound(SoundType.BONE_BLOCK).noOcclusion()));
 
     /** Nido de paja (dodo). */
     public static final RegistryObject<Block> NEST = BLOCKS.register("nest",
@@ -36,7 +49,7 @@ public final class ModBlocks {
 
     /** Nido preferido de una especie (por su id completo). */
     public static Block nestFor(String speciesId) {
-        if (speciesId.endsWith("tyrannosaurus")) return MOUND_NEST.get();
+        if (speciesId.endsWith("tyrannosaurus") || speciesId.endsWith("triceratops")) return MOUND_NEST.get();
         if (speciesId.endsWith("velociraptor") || speciesId.endsWith("dilophosaurus")) return MUD_NEST.get();
         return NEST.get();
     }

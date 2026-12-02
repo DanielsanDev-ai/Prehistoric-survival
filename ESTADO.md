@@ -1,68 +1,74 @@
-# Estado del proyecto — v0.3.1
+# Estado del proyecto — v0.4.0
 
-Última actualización: 28-nov-2026.
+Última actualización: 30-nov-2026.
 
-## Verificación (lo que SÍ y lo que NO)
+## v0.4.0 — revisión de calidad de recursos (segunda pasada)
+
+### Correcciones de modelos, texturas y audio
+* Triceratops: modelo propio revisado con cuerpo más ancho, hombros elevados, cráneo y pico más definidos, gola amplia con borde, tres cuernos afinados, patas columnares con pezuñas y cola segmentada. Cría, juvenil y adulto tienen siluetas diferenciadas.
+* Atlas UV del Triceratops reconstruido a 128×128 con regiones separadas para cuerpo, vientre, cabeza, pico, gola, borde óseo, patas, pezuñas, cola y cuernos. Variantes bosque/tierra/piedra, dimorfismo sutil y alfa dorado con capa luminosa selectiva.
+* Iconos paleontológicos rehechos a 32×32 con siluetas reconocibles, contorno, sombras y luces: cráneo, vértebra, costilla, diente, hueso de extremidad, fragmento, fósil sin identificar, pincel y herramienta.
+* Texturas de depósito fósil, mesa paleontológica y exhibición ósea rehechas con más detalle. La mesa ahora tiene modelo 3D con tablero, patas, faldones y superficie de investigación; el esqueleto decorativo tiene una composición ósea más legible.
+* Triceratops deja de reutilizar sonidos de Ravager/vaca. Tiene un banco propio de 20 OGG sintetizados: llamadas ambientales, alfa, advertencia, ataque, daño, muerte, pisadas y vocalizaciones de cría. Son audio original sintetizado, no grabaciones reales.
+* Los generadores `voices.py` y `data_gen.py` incluyen Triceratops, sus subtítulos, botín y hábitat; el validador ahora comprueba sus variantes de textura.
+* Campamento paleontológico rehecho con tienda de lona sobre postes, zona de trabajo, mesa, atril, barril con botín, fogata, faroles y muestras óseas. El yacimiento superficial ahora tiene una excavación más amplia y restos expuestos.
+* Alcance de esta pasada: se rehacen los recursos introducidos por la 0.4.0 (Triceratops y paleontología). Los cuatro dinosaurios heredados de la 0.3.1 conservan sus modelos, texturas y bancos de sonido anteriores para no cambiar a ciegas contenido ya existente.
+
+## v0.4.0 — cambios funcionales implementados en el código fuente
+
+### Triceratops
+* Nueva entidad `triceratops`, con registro de atributos, spawn egg, aparición natural en bosques, llanuras y sabanas.
+* Modelo 3D propio con grupos separados para cría, juvenil y adulto; gola ósea, dos cuernos frontales, cuerno nasal, cuatro patas y cola animada.
+* Texturas originales para tres variantes de color, macho/hembra y alfa.
+* Herbívoro: pasta césped, sigue a su grupo, puede reproducirse y poner huevos usando los sistemas existentes.
+* Domesticación por comida (trigo, zanahoria, manzana, remolacha y rodaja de melón).
+* Responde a quien lo ataca; los adultos pueden reaccionar cuando atacan a sus crías.
+* Huevo, incubación y eclosión integrados en el bloque de huevos existente (nuevo tipo `kind=4`).
+* Añadido a la lista de presas grandes para que el T. rex pueda cazarlo.
+* Nido preferido: montículo.
+
+### Paleontología y estructuras
+* Tres `Feature` de worldgen registrados y añadidos mediante biome modifiers:
+  * `fossil_site`: pequeños yacimientos superficiales con depósitos excavables y huesos.
+  * `paleontologist_camp`: tienda, mesa paleontológica, fogata, huesos y barril con botín.
+  * `fossil_cave`: cámara subterránea excavada en piedra con depósitos y huesos.
+* Nuevo bloque `fossil_deposit`, con botín aleatorio de fósiles sin identificar, fragmentos, cráneos, vértebras, costillas, dientes y huesos de extremidad.
+* Herramientas `fossil_brush` y `paleontology_tool`, que aceleran la extracción de depósitos y tienen durabilidad.
+* `research_table`: al usar fósiles sin identificar, los convierte en una pieza anatómica aleatoria; al entregar piezas, registra la colección en los datos persistentes del jugador. La mano vacía muestra el progreso.
+* Cinco categorías anatómicas registrables: cráneo, vértebra, costilla, diente y hueso de extremidad.
+* Receta para reconstruir y colocar un bloque decorativo de esqueleto de Triceratops.
+* Añadidos botín de campamento y receta para las herramientas y la mesa.
+
+### Libro de supervivencia
+* Añadidas entradas para Triceratops y paleontología, además de novedades 0.4.0.
+* Actualizada la portada con versión 0.4.0 y cinco criaturas.
+* Actualizado `tools/guide_content.py` para que las nuevas páginas no se pierdan al regenerar el libro.
+
+## Verificación de v0.4.0
+
+* `tools/check_project.py`: **sin errores** tras la segunda pasada (63 archivos Java, 160 JSON, 85 PNG y 102 OGG).
+* Sintaxis de `tools/guide_content.py` y `tools/check_project.py`: validada.
+* JSON de recursos, modelos, texturas referenciadas, idiomas, recetas, loot tables, entidades, bloques y variantes de huevo: comprobados por el validador del proyecto.
+* **Compilación Forge: NO verificada.** Este entorno no tiene Gradle ni el wrapper (`gradlew`) y no contiene los jars de Minecraft/Forge. La compilación real debe confirmarse con GitHub Actions.
+* **Prueba dentro del juego: NO realizada.** Deben probarse en Minecraft el render/UV del Triceratops, el volumen de sus sonidos, su IA, el spawn, la mesa 3D y la generación de las tres estructuras.
+
+## Límites conocidos de la v0.4.0 (sin disimular)
+
+* El esqueleto reconstruido es un bloque decorativo de una sola pieza, no un esqueleto de tamaño real montado en múltiples bloques.
+* Los fósiles representan partes anatómicas genéricas; la mesa identifica el tipo de hueso, pero todavía no determina científicamente a qué especie perteneció.
+* Las cámaras fósiles son cavidades generadas por un `Feature`, no estructuras grandes con plantillas y salas múltiples.
+* Los sonidos del Triceratops son síntesis procedural original; no son grabaciones de animales reales y deben escucharse/equilibrarse dentro del juego.
+* La embestida usa el ataque cuerpo a cuerpo base; aún no tiene una animación o habilidad de carga independiente.
+* El sistema de investigación registra el progreso del jugador, pero todavía no desbloquea páginas ocultas del libro.
+* Las estructuras y la entidad requieren pruebas de generación y equilibrio en un mundo real.
+
+## Estado heredado de v0.3.1
+
+La versión base contenía cuatro criaturas (dodo, velociraptor, T. rex y dilophosaurus), libro-guía, crecimiento por etapas, alfas, domesticación, nidos, huevos, incubación, reproducción, cuidado parental, caza y territorio. La v0.4.0 añade contenido sobre esa base y conserva los identificadores existentes.
+
+## Historial de verificación anterior
+
 * **v0.1.0 y v0.2.0**: compiladas por el director creativo en GitHub Actions; la v0.1.0 además probada en juego.
-* **v0.3.0 — comprobado aquí (real)**
-  * Sintaxis de los **53 archivos Java** validada con el compilador de Java (sin errores de sintaxis).
-  * `tools/check_project.py` sin errores: 111 JSON válidos, 62 texturas, 82 sonidos, estados de bloque completos
-    (3 etapas × 4 especies × con/sin nido), todos los modelos/texturas/sonidos/idiomas referenciados existen,
-    ModSounds/ModItems/ModEntities/ModBlocks usados existen, imports internos resuelven, entradas del libro válidas.
-  * Sonidos: medidos (sin silencios ni recortes, firmas espectrales distintas por especie).
-  * Modelos de terópodos: vistas previas propias (lateral y frontal) para verificar proporciones, ángulos y gorguera.
-  * Toda la API de Minecraft/Forge que es NUEVA respecto a la v0.2.0 compilada se revisó a mano.
-* **v0.3.0 — NO comprobado**
-  * **Que compile**: no tengo los jars de Minecraft/Forge, así que no se puede comprobar tipos contra la API.
-    **No puedo confirmarte que compile**; lo confirma GitHub Actions. Puntos de mayor incertidumbre (APIs usadas por
-    primera vez): `InventoryScreen.renderEntityInInventoryFollowsMouse` (`GuideScreen.java`), `NetworkHooks.getEntitySpawningPacket`
-    (`CarcassEntity.java`) y `EntityRenderDispatcher.render(...)` (`CarcassRenderer.java`). Si falla, son líneas sueltas.
-  * Cómo se ven y se oyen en el juego: modelos, animaciones, brillo de alfas, libro y sonidos (son síntesis; no he
-    podido escucharlos, solo medirlos). El equilibrio y el rendimiento.
+* **v0.3.0**: se había validado sintaxis y recursos con las herramientas del proyecto, pero no se había confirmado la compilación Forge ni el comportamiento dentro del juego.
+* **v0.3.1**: añadió mascotas aliadas, domesticación del Dilophosaurus por duelo con escudo, sexo/etapa en el nombre y cuerpos de presas visibles; no se había probado en juego.
 
-## Cambios de la v0.3.1 (sin probar en juego)
-* Mascotas aliadas: `canAttack`, `wantsToAttack` y fuego amigo en `PrehistoricEntity` (+ `HuntGoal` y `VenomSpitEntity`).
-* Dilophosaurus: domesticación por duelo con escudo (`TameMethod.DUEL`, `addRespect`, `onSpitBlocked`).
-* Sexo y etapa en el nombre; cuerpo visible de las presas (`CarcassEntity` + `CarcassRenderer`).
-* No verificado: cómo se ve el cuerpo tendido de cada tipo de presa (se dibuja con el mismo renderizador de vanilla en
-  postura de muerte, así que debería verse como un mob muerto; lo confirma el juego) y que el escudo detenga el veneno
-  en todos los ángulos (se usa la misma regla de dirección que vanilla).
-* Limitaciones: el cuerpo solo aparece cuando un depredador SALVAJE mata a la presa; el escudo no pierde durabilidad al
-  bloquear el veneno; las criaturas sin modelo propio (p. ej. ovejas teñidas) se dibujan con su aspecto por defecto.
-
-## Implementado
-**Libro-guía**: portada y páginas con arte propio, índice por secciones, 28 entradas, paginación automática, vista previa
-3D con ciclo de etapas, marca NUEVO, entrega única al primer inicio, receta (libro + cuero). Ampliable con JSON.
-**Criaturas (4)**: dodo, velociraptor, T. rex, dilophosaurus, cada una con 3 etapas (modelos propios), alfa, dimorfismo,
-3 colores × macho/hembra, sonidos propios, método de domesticación y recurso único:
-
-| | Dodo | Velociraptor | T. rex | Dilophosaurus |
-|---|---|---|---|---|
-| Tamaño real | ~1 m | cadera ~0,5 m | cadera ~3 m | cadera ~1 m |
-| Domesticación | comida | sigilo | sedación | duelo con escudo |
-| Recurso | pluma | garra | diente | glándula de veneno |
-| Nido preferido | paja | barro | montículo | barro |
-| Habilidad | planea | caza en manada | rugido, territorio | veneno (ralentiza+ciega) |
-
-**Sistemas**: crecimiento continuo y etapas, alfas (armadura, resistencia, brillo, voz, esencia), nidos (3), huevos (4 + 3
-fases), incubación con calor/nido/efectos, eclosión con genética, cuidado parental, nidos salvajes, caza y territorio.
-
-## Pendiente / límites (sin disimular)
-* **Rediseño**: es una mejora real de los terópodos (más piezas, escamas, plumas, S-curve), pero sigue siendo estilo bloque
-  de Minecraft. **El dodo no se rediseñó** (solo se le añadió adolescente y cresta de alfa).
-* **Cambio de etapa**: el tamaño crece de forma continua, pero el modelo cambia de golpe al cambiar de etapa (cría →
-  adolescente → adulto); se disimula con una nube de polvo. No hay transición intermedia entre modelos.
-* **Sonidos**: mejor técnica (formantes, rugosidad, reverb) pero siguen siendo síntesis, no grabaciones; puede que alguno
-  siga sonando artificial. Si quieres sonidos más reales hace falta aportar grabaciones con licencia.
-* **Libro**: los textos están en español; en inglés solo hay títulos (el resto cae al español).
-* **Efectos de incubación**: partículas y sonidos; el huevo no "tiembla" (requeriría un renderizador de bloque propio).
-* **Nidos salvajes**: se crean al aparecer una hembra nueva (30%), no son estructuras de generación de mundo.
-* **Padres**: siguen, defienden y vigilan el nido; todavía no cazan ni traen comida a las crías.
-* **Dilophosaurus**: el domesticado escupe contra los objetivos de su dueño, pero aún no hay montura ni control manual de la habilidad.
-* **Cuerpos**: no se pueden recoger ni interactuar con ellos; los depredadores salvajes los comen enteros (no hay carroñeros).
-* Sigue pendiente de versiones anteriores: 8 especies más, monturas y habilidades, cadáver visible, utilidad de los
-  recursos (armas/armaduras), pistola y dardos, trofeos, construcciones, barra de vida gráfica.
-
-## Mantenimiento del libro
-Cuando cambie un valor del juego (`SpeciesData`, recetas, tiempos), actualiza la entrada de `tools/guide_content.py` que lo
-menciona y vuelve a ejecutar `python3 tools/generate_assets.py`.
